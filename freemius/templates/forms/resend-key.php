@@ -16,48 +16,21 @@
 	$slug = $VARS['slug'];
 	$fs   = freemius( $slug );
 
+	$message_above_input_field = __fs( 'ask-for-upgrade-email-address', $slug );
 	$send_button_text          = __fs( 'send-license-key', $slug );
 	$cancel_button_text        = __fs( 'cancel', $slug );
-	$email_address_placeholder = fs_esc_attr( 'email-address', $slug );
-	$other_text                = __fs( 'reason-other', $slug );
+	$email_address_placeholder = __fs( 'email-address', $slug );
 
-	$is_freemium = $fs->is_freemium();
-
-	$send_button_text_html = esc_html($send_button_text);
-
-	$button_html = <<< HTML
-<div class="button-container">
-	<a href="#" class="button button-primary button-send-license-key" tabindex="2">{$send_button_text_html}</a>
-</div>
-HTML;
-
-	if ( $is_freemium ) {
-		$current_user          = Freemius::_get_current_wp_user();
-		$email                 = $current_user->user_email;
-		$esc_email             = esc_attr( $email );
-		$form_html      = <<< HTML
-<div class="email-address-container">
-    <label><input name="email-address" type="radio" checked="checked" tabindex="1" value="{$esc_email}"> {$email}</label>
-    <label><input name="email-address" type="radio" tabindex="1" value="other">{$other_text}: <input class="email-address" type="text" placeholder="{$email_address_placeholder}"></label>
-</div>
-{$button_html}
-HTML;
-	} else {
-		$email = '';
-		$form_html      = <<< HTML
-{$button_html}
-<div class="email-address-container">
-    <input class="email-address" type="text" placeholder="{$email_address_placeholder}" tabindex="1">
-</div>
-HTML;
-	}
-
-	$message_above_input_field = esc_html( __fs( 'ask-for-upgrade-email-address', $slug ) );
 	$modal_content_html = <<< HTML
 	<div class="notice notice-error inline license-resend-message"><p></p></div>
 	<p>{$message_above_input_field}</p>
 	<div class="input-container">
-	    {$form_html}
+		<div class="button-container">
+			<a href="#" class="button button-primary button-send-license-key disabled" tabindex="2">{$send_button_text}</a>
+		</div>
+	    <div class="email-address-container">
+	        <input class="email-address" type="text" placeholder="{$email_address_placeholder}" tabindex="1">
+	    </div>
     </div>
 HTML;
 
@@ -66,29 +39,29 @@ HTML;
 <script type="text/javascript">
 	(function ($) {
 		$(document).ready(function () {
-			var contentHtml      = <?php echo json_encode( $modal_content_html ); ?>,
-			    modalHtml        =
-				    '<div class="fs-modal fs-modal-license-key-resend <?php echo $is_freemium ? 'fs-freemium' : 'fs-premium' ?>">'
+			var modalContentHtml = <?php echo json_encode( $modal_content_html ); ?>,
+			    modalHtml =
+				    '<div class="fs-modal fs-modal-license-key-resend">'
 				    + '	<div class="fs-modal-dialog">'
 				    + '		<div class="fs-modal-header">'
-				    + '		    <h4><?php echo esc_js( $send_button_text ) ?></h4>'
-				    + '         <a href="#!" class="fs-close" tabindex="3" title="Close"><i class="dashicons dashicons-no" title="<?php fs_esc_js_echo( 'dismiss', $slug ) ?>"></i></a>'
+				    + '		    <h4><?php echo $send_button_text ?></h4>'
+				    + '         <a href="#!" class="fs-close" tabindex="3" title="Close"><i class="dashicons dashicons-no" title="<?php _efs( 'dismiss' ) ?>"></i></a>'
 				    + '		</div>'
 				    + '		<div class="fs-modal-body">'
-				    + '			<div class="fs-modal-panel active">' + contentHtml + '</div>'
+				    + '			<div class="fs-modal-panel active">' + modalContentHtml + '</div>'
 				    + '		</div>'
 				    + '	</div>'
 				    + '</div>',
-			    $modal           = $(modalHtml),
-			    $sendButton      = $modal.find('.button-send-license-key'),
-			    $emailInput      = $modal.find('input.email-address'),
-			    $feedbackMessage = $modal.find('.license-resend-message'),
-			    moduleSlug       = '<?php echo $slug; ?>',
-			    isFreemium       = <?php echo json_encode( $is_freemium ) ?>,
-			    userEmail        =<?php echo json_encode( $email ) ?>,
-			    isChild          = false;
+			    $modal = $(modalHtml),
+			    $sendLicenseKeyButton = $modal.find('.button-send-license-key'),
+			    $emailAddressInput = $modal.find('input.email-address'),
+			    $licenseResendMessage = $modal.find('.license-resend-message'),
+			    moduleSlug = '<?php echo $slug; ?>',
+			    isChild = false;
 
 			$modal.appendTo($('body'));
+
+			registerEventHandlers();
 
 			function registerEventHandlers() {
 				$('a.show-license-resend-modal-' + moduleSlug).click(function (evt) {
@@ -97,28 +70,30 @@ HTML;
 					showModal();
 				});
 
-				if (isFreemium) {
-					$modal.on('change', 'input[type=radio][name=email-address]', function () {
-						updateButtonState();
-					});
-
-					$modal.on('focus', 'input.email-address', function () {
-						// Check custom email radio button on email input focus.
-						$($modal.find('input[type=radio]')[1]).prop('checked', true);
-
-						updateButtonState();
-					});
-				}
-
 				$modal.on('input propertychange', 'input.email-address', function () {
-					updateButtonState();
+
+					var emailAddress = $(this).val().trim();
+
+					/**
+					 * If email address is not empty, enable the send license key button.
+					 */
+					if (emailAddress.length > 0) {
+						enableSendLicenseKeyButton();
+					}
 				});
 
 				$modal.on('blur', 'input.email-address', function () {
-					updateButtonState();
+					var emailAddress = $(this).val().trim();
+
+					/**
+					 * If email address is empty, disable the send license key button.
+					 */
+					if (0 === emailAddress.length) {
+						disableSendLicenseKeyButton();
+					}
 				});
 
-				$modal.on('click', '.fs-close', function () {
+				$modal.on('click', '.fs-close', function (){
 					closeModal();
 					return false;
 				});
@@ -130,11 +105,11 @@ HTML;
 						return;
 					}
 
-					var email = getEmail();
+					var emailAddress = $emailAddressInput.val().trim();
 
-					disableButton();
+					disableSendLicenseKeyButton();
 
-					if (!(-1 < email.indexOf('@'))) {
+					if (0 === emailAddress.length) {
 						return;
 					}
 
@@ -144,10 +119,10 @@ HTML;
 						data      : {
 							action: '<?php echo $fs->get_action_tag( 'resend_license_key' ) ?>',
 							slug  : moduleSlug,
-							email : email
+							email : emailAddress
 						},
 						beforeSend: function () {
-							$sendButton.text(<?php fs_json_encode_echo( 'sending-license-key', $slug ) ?> + '...');
+							$sendLicenseKeyButton.text('<?php _efs( 'sending-license-key', $slug ) ?>...');
 						},
 						success   : function (result) {
 							var resultObj = $.parseJSON(result);
@@ -155,25 +130,19 @@ HTML;
 								closeModal();
 							} else {
 								showError(resultObj.error);
-								resetButton();
+								resetSendLicenseKeyButton();
 							}
 						}
 					});
 				});
 			}
 
-			registerEventHandlers();
-
-			resetButton();
-
 			function showModal() {
 				resetModal();
 
 				// Display the dialog box.
 				$modal.addClass('active');
-
-				if (!isFreemium)
-					$emailInput.focus();
+				$emailAddressInput.focus();
 
 				var $body = $('body');
 
@@ -196,51 +165,32 @@ HTML;
 				$('body').removeClass('has-fs-modal');
 			}
 
-			function resetButton() {
-				updateButtonState();
-				$sendButton.text(<?php echo json_encode($send_button_text) ?>);
+			function resetSendLicenseKeyButton() {
+				enableSendLicenseKeyButton();
+				$sendLicenseKeyButton.text('<?php echo $send_button_text; ?>');
 			}
 
 			function resetModal() {
 				hideError();
-				resetButton();
-				$emailInput.val('');
+				resetSendLicenseKeyButton();
+				$emailAddressInput.val('');
 			}
 
-			function getEmail() {
-				var email = $emailInput.val().trim();
-
-				if (isFreemium) {
-					if ('other' != $modal.find('input[type=radio][name=email-address]:checked').val()) {
-						email = userEmail;
-					}
-				}
-
-				return email;
+			function enableSendLicenseKeyButton() {
+				$sendLicenseKeyButton.removeClass('disabled');
 			}
 
-			function updateButtonState() {
-				/**
-				 * If email address is not empty, enable the send license key button.
-				 */
-				$sendButton.toggleClass('disabled', !( -1 < getEmail().indexOf('@') ));
-			}
-
-			function enableButton() {
-				$sendButton.removeClass('disabled');
-			}
-
-			function disableButton() {
-				$sendButton.addClass('disabled');
+			function disableSendLicenseKeyButton() {
+				$sendLicenseKeyButton.addClass('disabled');
 			}
 
 			function hideError() {
-				$feedbackMessage.hide();
+				$licenseResendMessage.hide();
 			}
 
 			function showError(msg) {
-				$feedbackMessage.find(' > p').html(msg);
-				$feedbackMessage.show();
+				$licenseResendMessage.find(' > p').html(msg);
+				$licenseResendMessage.show();
 			}
 		});
 	})(jQuery);
