@@ -3,17 +3,19 @@
         id="<?php echo $name; ?>[]">
 	<?php
 	$found = false;
-	foreach ( $values as $k => $v ) {
-		$k = trim( $k );
-		if ( trim( $k ) == $value ) {
-			$selected = ' selected="selected"';
-			$found = true;
-		} else {
-			$selected = '';
+	if ( ! empty( $values ) ) {
+		foreach ( $values as $k => $v ) {
+			$k = trim( $k );
+			if ( trim( $k ) == $value ) {
+				$selected = ' selected="selected"';
+				$found = true;
+			} else {
+				$selected = '';
+			}
+			?>
+            <option value="<?php echo esc_attr( $k ); ?>"<?php echo $selected; ?>><?php echo esc_html( $v ); ?></option>
+			<?php
 		}
-		?>
-        <option value="<?php echo esc_attr( $k ); ?>"<?php echo $selected; ?>><?php echo esc_html( $v ); ?></option>
-		<?php
 	}
 	?>
     <option value="0"><?php _e( 'new tag...', WPAUTOTERMS_SLUG ); ?></option>

@@ -18,13 +18,15 @@ class Tag_Option extends Option {
 	public function tags() {
 		if ( empty( $this->_tags ) ) {
 			$tags = get_terms( 'post_tag', array( 'hide_empty' => false ) );
-			$this->_tags = array_combine(
-				array_map( function ( $x ) {
-					return $x->term_id;
-				}, $tags ),
-				array_map( function ( $x ) {
-					return $x->name;
-				}, $tags ) );
+			if ( count( $tags ) ) {
+				$this->_tags = array_combine(
+					array_map( function ( $x ) {
+						return $x->term_id;
+					}, $tags ),
+					array_map( function ( $x ) {
+						return $x->name;
+					}, $tags ) );
+			}
 		}
 
 		return $this->_tags;

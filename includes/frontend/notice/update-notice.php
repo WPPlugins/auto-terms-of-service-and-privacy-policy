@@ -32,15 +32,17 @@ class Update_Notice extends Base_Notice {
 
 		$posts = get_posts( $args );
 		$this->_posts = array();
-		foreach ( $posts as $post ) {
-			if ( $post->post_modified == $post->post_date ) {
-				continue;
+		if ( count( $posts ) ) {
+			foreach ( $posts as $post ) {
+				if ( $post->post_modified == $post->post_date ) {
+					continue;
+				}
+				$t = get_post_modified_time( get_option( 'date_format' ), false, $post, true );
+				if ( ! isset( $this->_posts[ $t ] ) ) {
+					$this->_posts[ $t ] = array();
+				}
+				$this->_posts[ $t ][] = $post;
 			}
-			$t = get_post_modified_time( get_option( 'date_format' ), false, $post, true );
-			if ( ! isset( $this->_posts[ $t ] ) ) {
-				$this->_posts[ $t ] = array();
-			}
-			$this->_posts[ $t ][] = $post;
 		}
 	}
 

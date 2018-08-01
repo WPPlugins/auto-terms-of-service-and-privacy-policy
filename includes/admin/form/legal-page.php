@@ -71,12 +71,14 @@ class Legal_Page {
 			return sanitize_text_field( $s );
 		}
 		$r = array();
-		foreach ( $s as $k => $v ) {
-			// NOTE: forbid nested arrays
-			if ( is_array( $v ) ) {
-				$r[ $k ] = '';
-			} else {
-				$r[ $k ] = sanitize_text_field( $v );
+		if ( ! empty( $s ) ) {
+			foreach ( $s as $k => $v ) {
+				// NOTE: forbid nested arrays
+				if ( is_array( $v ) ) {
+					$r[ $k ] = '';
+				} else {
+					$r[ $k ] = sanitize_text_field( $v );
+				}
 			}
 		}
 
