@@ -1,89 +1,122 @@
-=== Auto Terms of Service and Privacy Policy ===
-Contributors: wpautoterms, freemius
-Tags: comments, legal, terms and conditions, privacy policy, Facebook, Google, cookies, compliance, affiliate
-Requires at least: 3.1
-Tested up to: 4.9.1
-Stable tag: 1.8.2
+=== Auto Terms of Service and Privacy Policy (WP AutoTerms) ===
+Contributors: wpautoterms
+Tags: gdpr, privacy policy, terms and conditions, terms of service, terms of use, disclosure, disclaimer, affiliate, cookies, cookie consent, legal
+Requires at least: 4.2
+Tested up to: 4.9.7
+Stable tag: 2.0.0
 License: GPL version 3 or any later version
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Put your own details into a modified version of Automattic's "Terms of Service" and "Privacy Policy". 3 shortcodes available.
+Create Privacy Policy (Simple or GDPR), Terms & Conditions, Disclaimers and more. Compliance Kits to help you get compliant with the law.
 
 == Description ==
 
-Puts your own information into a version of Automattic's <a href="http://en.wordpress.com/tos/">Terms of Service</a> and <a href="http://automattic.com/privacy/">Privacy Policy</a>, both available under the <a href="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Sharealike</a> license, that have been modified to exclude specifics to Automattic (like mentions of "JetPack", "WordPress.com", and "VIP") and have more generic language that can apply to most any site or service provider, including single sites, subscription sites, blog networks, and others.
+WP AutoTerms plugin helps you with a wide range of legal requirements your WordPress website might be required to keep up with, such as the GDPR law or the requirement to have a disclosure for affiliate links.
 
-<strong>Enter your organization's information in the plugin's settings page. Then you can add your own page and use one of the 3 available shortcodes: *[my_terms_of_service_and_privacy_policy]*, *[my_terms_of_service]*, and/or *[my_privacy_policy]*</strong>
+= Create GDPR Privacy Policy and other legal agreements =
 
-= Highlights =
-* Quick and easy setup in *wp-admin -> Settings -> Auto TOS & PP*
-* Just 3 simple shortcodes
-* No WP_DEBUG messages
-* Shortcode output is valid HTML 4.01 Strict and HTML 5 Experimental
-* Responsive plugin developer
+WP AutoTerms helps you create three of the most important legal pages your WordPress website needs using a simple wizard, such as a Privacy Policy, a Terms & Conditions agreement or a Cookies Policy.
 
-= Notes =
-* This plugin generates output that is usable throughout your site via 3 shortcodes, such as in a Page that you manually create. It does NOT create this page for you and does not add any links to wherever you put one or more of these shortcodes (e.g. yoursite-dot-com/terms). Such functionality may be available in the future, possibly for a fee.
-* This plugin's output is not translatable, as it is a legal document specific to the United States. However, if you want to create your own version, you may want to reference <a href="https://github.com/Automattic/legalmattic">Legalmattic on Github</a>.
-* This plugin utilizes Freemius. All data collected via Freemius will be available to both Freemius and this plugin's author to be used in responsible ways. By opting-in to Freemius, you'll help us learn how I can make this plugin better and possibly communicate with you regarding the plugin's development.
-* <strong>This plugin will eventually offer paid add-ons. I have some ideas of what I think you will want and benefit from, but I'd really love to hear your ideas!</strong> (If shared with me, they become all mine without attribution or compensation required, so thanks in advance!)
-* This plugin and its author are not affiliated with or endorsed by Automattic Inc.
+You can also create your own legal pages and manage them through WP AutoTerms.
 
-Disclaimer: Legal information is not legal advice. Additional disclaimer text within the plugin file(s).
+= Compliance Kits =
 
-If you are a coder, you are welcome to view the plugin's code and submit pull requests: <a href="https://github.com/wpautoterms/Auto-Terms-of-Service-and-Privacy-Policy">https://github.com/wpautoterms/Auto-Terms-of-Service-and-Privacy-Policy</a>
+"Compliance Kits" can help you with certain legal compliance requirements:
 
-== Installation ==
+* Links to Legal Pages. Your legal pages must be visible and accessible to all users. Use this Kit and automatically insert the links to your legal pages in the footer section of your website.
 
-After automatically installing to wp-content/plugins/ or manually installing to wp-content/mu-plugins/ (Must Use, i.e. Always Active), enter your organization's information in the plugin's settings page.
+* Update Notices of Legal Pages. It is a best practice to inform users when you have updated your legal pages. After a legal page update, use this Kit to show an announcement bar for a limited time to inform your users.
+
+= Premium Features =
+
+The following features are available under WP AutoTerms Premium:
+
+* GDPR Privacy Policy. Create a Privacy Policy with GDPR wording.
+
+* Cookies Notice. Among other things, the EU Cookies Directive law requires you to inform users that you use cookies through your website. Use this Kit to show an announcement bar to comply with some of the EU Cookies Directive requirements.
+
+ Currently, the Cookies Notice kit IS NOT a solution to load third party JS scripts. You can only use the kit to show a notice message to users.
+
+* Endorsements. You need to disclose if you have affiliate links on your website. Use this Kit to include a disclaimer at the end of your posts with affiliate links.
+
+= DISCLAIMER =
+
+WP AutoTerms is provided with the purpose of helping you with compliance. While we do our best to provide you useful information to use as a starting point, nothing can substitute professional legal advice in drafting your legal agreements and/or assisting you with compliance. We cannot guarantee any conformity with the law, which only a lawyer can do. We are not attorneys. We are not liable for any content, code, or other errors or omissions or inaccuracies. This plugin provides no warranties or guarantees. Nothing in this plugin, therefore, shall be considered legal advice and no attorney-client relationship is established. Please note that in some cases, depending on your legislation, further actions may be required to make your WordPress website compliant with the law.
+
+== Suggestions ==
+
+We're just getting started. Have a chat with us and let us know what you'd like to see added.
 
 == Frequently Asked Questions ==
 
-Why?
+= Is WP AutoTerms free? =
+Yes! The core features of WP AutoTerms are and always will be free.
 
-Because Terms and Conditions and Privacy Policies are important to have and because some businesses don't understand their importance or are unable or unwilling to afford an attorney to draft custom T&C and Privacy Policy documents. This plugin allows you to create your own, based on Automattic's. Thanks to Automattic for telling us we can use and abuse theirs.
+A premium license is available to purchase as a one-time fee if you'd like to upgrade WP AutoTerms toinclude more features:
 
-How?
+- Create Privacy Policy with GDPR wording
+- Include a Cookies Notice banner
+- Inform users of your affiliate links usage
 
-Go to the plugin's Settings page and complete all required fields. Then change shortcode output setting from Off to On and the shortcodes will work.
+= What legal agreements can I create with WPAutoTerms? =
 
-Language other than English?
+You can create the following legal agreements with WPAutoTerms:
 
-As this plugin generates Terms of Service and Privacy Policy documents, which is worded specifically for the United States of America, I'd say it's not smart to translate the output text into another language. If you have a legal document in another language that you want to use (and have permission to use), just put its full text in a WordPress page and link to it where needed (i.e. put your full text in a page instead of using this plugin).
+- Terms & Conditions
+- Privacy Policy
+- Cookies Policy
 
-MultiSite?
+You also have the option to create your own custom legal page by selecting "Custom legal page" from the "Add Legal Page" menu.
 
-There aren't any multisite network settings. Must be activated and setup on each site individually.
+= How can I insert the links to my generated Terms & Conditions and Privacy Policy? =
 
-How can I give back?
+With WP AutoTerms, you can automatically insert the links to your legal pages by enabling the "Links to Legal Pages" Kit.
 
-Please rate the plugin, Tweet about it (mention @TourKick if you'd like to give me warm fuzzies), contribute code enhancements, etc. I plan to release a premium version or add-ons. Once those become available, you can support this project by buying the ones useful to you.
+You have the option to customize the links section to match your WordPress website theme: font, font color, text alignment and so on.
 
-How do I add a "to the top" link?
+= How can I inform my users that I have updated my legal pages? =
 
-One of these <a href="https://wordpress.org/plugins/tags/to-top/" target="_blank">"To Top" Plugins</a> may work for you. They're site-wide plugins, not anything specific to this Auto TOS & PP plugin.
+The "Update Notices of Legal Pages" Kit from allows you to automatically inform users after you have updated your legal pages.
+
+Simply enable the "Update Notices of Legal Pages" Kit and whenever you will update your legal pages, WP AutoTerms will show an announcement bar through your website for a limited time.
+
+= How can I inform users that my website uses cookies? =
+
+One of the requirements of the EU Cookies Directive is to inform users about the use of cookies through your website.
+
+The "Cookies Notice" Kit (available only under a WP AutoTerms Premium license) helps you show an announcement bar through your WordPress website that can be used to comply with the EU Cookies Directive.
+
+Currently, the Cookies Notice kit IS NOT a solution to load your third party JS scripts. You can only use the kit to show a notice message to users. 
+
+= How can I add a disclaimer at the end of my post when I have affiliate links? =
+
+You can use the "Endorsements" Kit (available only under a WP AutoTerms Premium license) to automatically add a custom disclaimer at the end of every post or on certain posts; for example, if the post has the tag "disclaimer".
+
+You can use this disclaimer to inform users that your post and/or your website has affiliate links and disclose more information about your affiliate relationships with third parties.
 
 == Screenshots ==
-1. Administrator-only view of shortcode output before plugin has been customized or if On/Off setting is Off. Screenshot shows output of [my_terms_of_service_and_privacy_policy], [my_terms_of_service], and [my_privacy_policy]
 
-2. View of editing the plugin's settings
+1. Create a Privacy Policy
+2. Enable Compliance Kits
+3. Add a Disclaimer if you use affiliate links
+4. Manage all your legal pages
 
-3. Page/Post Editor screen, using this plugin's shortcode: [my_terms_of_service]
+== Installation ==
+Installing the plugin is easy. Just follow these steps:
 
-4. Output of [my_terms_of_service] after customizing this plugin
-
-5. Page/Post Editor screen, using this plugin's shortcode: [my_privacy_policy]
-
-6. Output of [my_privacy_policy] after customizing this plugin
-
-7. Page/Post Editor screen, using this plugin's shortcode: [my_terms_of_service_and_privacy_policy]
-
-8. Output of [my_terms_of_service_and_privacy_policy]. Creates in-page links for quick access.
-
-9. Scroll or Click to Privacy Policy when using [my_terms_of_service_and_privacy_policy] shortcode, further down the same page as the previous screenshot. Separated by horizontal line with class of "auto-tos-pp".
+1. From the administration part of your site, navigate to Plugins -> Add New.
+2. Select the "Upload Plugin" button and hit "Choose File."
+3. When the popup appears select the ZIP file from your desktop. (The 'x.x.x' in the archive file name will change depending on the current version number).
+4. Follow the on-screen instructions and wait as the upload completes.
+5. When the upload is finished, activate the plugin via the prompt. A message will show confirming a successful activation.
 
 == Changelog ==
-* Changelog DIFFs for all versions are available at <a href="http://plugins.trac.wordpress.org/browser/auto-terms-of-service-and-privacy-policy/trunk" target="_blank">WordPress SVN</a>.
+
+= Version 2.0.0 =
+* Aug 1, 2018 *
+* Update to version 2.0.0
+* Complete revamp of Auto Terms of Service and Privacy Policy plugin into our new WP AutoTerms plugin
+* Compatibility with Auto Terms of Service and Privacy Policy 1.8.2
 
 = Version 1.8.2 =
 * Jan 23, 2017
@@ -164,6 +197,3 @@ One of these <a href="https://wordpress.org/plugins/tags/to-top/" target="_blank
 
 = Version: 1.0.2012.09.12 =
 * Initial release.
-
-== Upgrade Notice ==
-* WARNING: All direct plugin file edits (required in versions prior to v1.4) will be lost and will need to be entered via the plugin's settings page. Make sure you backup your information BEFORE UPDATING to a new version.
