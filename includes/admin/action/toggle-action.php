@@ -20,8 +20,8 @@ class Toggle_Action extends Action_Base {
 		$this->_option_name = $name;
 	}
 
-	protected function _handle($admin_post) {
-		$option = ! boolval( get_option( $this->_option_name, false ) );
+	protected function _handle( $admin_post ) {
+		$option = ! (bool) get_option( $this->_option_name, false );
 		if ( ! empty( $this->_license ) ) {
 			if ( $this->_license->status() === License::STATUS_FREE ) {
 				$option = false;

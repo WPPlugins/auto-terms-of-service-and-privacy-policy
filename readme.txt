@@ -3,7 +3,7 @@ Contributors: wpautoterms
 Tags: gdpr, privacy policy, terms and conditions, terms of service, terms of use, disclosure, disclaimer, affiliate, cookies, cookie consent, legal
 Requires at least: 4.2
 Tested up to: 4.9.7
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPL version 3 or any later version
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -112,8 +112,12 @@ Installing the plugin is easy. Just follow these steps:
 
 == Changelog ==
 
+= Version 2.0.1 =
+* Aug 1, 2018
+* Bugfixes for version 2.0.0
+
 = Version 2.0.0 =
-* Aug 1, 2018 *
+* Aug 1, 2018
 * Update to version 2.0.0
 * Complete revamp of Auto Terms of Service and Privacy Policy plugin into our new WP AutoTerms plugin
 * Compatibility with Auto Terms of Service and Privacy Policy 1.8.2

@@ -14,6 +14,6 @@ class Checkbox_Option extends Option {
 	}
 
 	public function sanitize( $input ) {
-		return boolval( $input );
+		return (bool) $input;
 	}
 }

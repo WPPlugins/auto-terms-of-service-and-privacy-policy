@@ -43,7 +43,7 @@ class Compliancekits extends Settings_Base {
 			$endorsements,
 		);
 		if ( isset( $_REQUEST['box'] ) ) {
-			foreach ( $this->boxes() as &$box ) {
+			foreach ( $this->boxes() as $box ) {
 				if ( $box->id() == $_REQUEST['box'] ) {
 					$this->_box = $box;
 				}

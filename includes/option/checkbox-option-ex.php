@@ -23,7 +23,7 @@ class Checkbox_Option_Ex extends Checkbox_Option {
 			return false;
 		}
 
-		return boolval( $input );
+		return (bool) $input ;
 	}
 
 	public function get_value() {
