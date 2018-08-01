@@ -3,7 +3,7 @@ Contributors: wpautoterms
 Tags: gdpr, privacy policy, terms and conditions, terms of service, terms of use, disclosure, disclaimer, affiliate, cookies, cookie consent, legal
 Requires at least: 4.2
 Tested up to: 4.9.7
-Stable tag: 2.0.2
+Stable tag: 2.1.0
 License: GPL version 3 or any later version
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -111,6 +111,10 @@ Installing the plugin is easy. Just follow these steps:
 5. When the upload is finished, activate the plugin via the prompt. A message will show confirming a successful activation.
 
 == Changelog ==
+
+= Version 2.1.0 =
+* Aug 1, 2018
+* Bump version
 
 = Version 2.0.2 =
 * Aug 1, 2018
