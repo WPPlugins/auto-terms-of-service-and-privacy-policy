@@ -8,6 +8,8 @@ class Response {
 
 	const HEADER_RETRY_AFTER = 'retry-after: ';
 
+	const MESSAGE_KEY = 'message';
+
 	public $code;
 	public $response;
 	public $error;
@@ -18,6 +20,7 @@ class Response {
 	protected $_verbose;
 	protected $_vs;
 	public $headers = array();
+	protected $_json;
 
 	public function __construct( $curl, $verbose = false ) {
 		$this->_curl = $curl;
@@ -63,19 +66,26 @@ class Response {
 		if ( $this->has_error() ) {
 			return array();
 		}
+		if ( $this->_json === null ) {
+			$this->_json = json_decode( $this->response, true );
+		}
 
-		return json_decode( $this->response, true );
+		return $this->_json;
 	}
 
-	// TODO: move out?
 	public function format_error( $debug ) {
 		if ( $this->has_error() ) {
 			$error = __( 'Could not connect to server', WPAUTOTERMS_SLUG );
 		} else if ( $this->code != Response::HTTP_OK ) {
-			if ( $this->code == Response::HTTP_LIMIT ) {
-				$error = __( 'Too much requests. Please, wait.', WPAUTOTERMS_SLUG );
+			$json = $this->json();
+			if ( $json !== null && isset( $json[ static::MESSAGE_KEY ] ) ) {
+				$error = $json[ static::MESSAGE_KEY ];
 			} else {
-				$error = sprintf( __( 'Server response: %s', WPAUTOTERMS_SLUG ), $this->code );
+				if ( $this->code == Response::HTTP_LIMIT ) {
+					$error = __( 'Too much requests. Please, wait.', WPAUTOTERMS_SLUG );
+				} else {
+					$error = sprintf( __( 'Server response code: %s', WPAUTOTERMS_SLUG ), $this->code );
+				}
 			}
 		} else {
 			$error = '';

@@ -79,7 +79,7 @@ class Agreement {
 		if ( ! $resp->has_error() && isset( $json[ static::_RESP_TEXT ] ) ) {
 			return $json[ static::_RESP_TEXT ];
 		}
-		set_transient( WPAUTOTERMS_SLUG . static::TRANSIENT_ERROR_NAME, $resp->format_error( true ),
+		set_transient( WPAUTOTERMS_SLUG . static::TRANSIENT_ERROR_NAME, $resp->format_error( WP_DEBUG ),
 			static::TRANSIENT_EXPIRATION );
 		set_transient( WPAUTOTERMS_SLUG . static::TRANSIENT_DATA_NAME, array( $agreement_id, $data ),
 			static::TRANSIENT_EXPIRATION );
@@ -108,6 +108,6 @@ class Agreement {
 			return $json[ static::_RESP_TEXT ];
 		}
 
-		return $resp->format_error( true );
+		return $resp->format_error( WP_DEBUG );
 	}
 }

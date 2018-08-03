@@ -5,7 +5,7 @@ Plugin URI: https://wpautoterms.com
 Description: Create Privacy Policy (Simple or GDPR), Terms & Conditions, Disclaimers and more. Compliance Kits to help you be compliant with the law. 
 Author: WP AutoTerms
 Author URI: https://wpautoterms.com
-Version: 2.1.1
+Version: 2.1.2
 License: GPLv2 or later
 Text Domain: wpautoterms
 */

@@ -4,7 +4,7 @@ Tags: gdpr, privacy policy, terms and conditions, terms of service, terms of use
 Requires at least: 4.2
 Tested up to: 4.9.7
 Requires PHP: 5.3
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPL version 3 or any later version
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 

@@ -25,7 +25,8 @@ class Query {
 		$suffix = empty( $params ) ? '' : '?' . join( '&', $params );
 		$url = $this->_base_url . $ep . $suffix;
 		$all_headers = array(
-			'Referer: ' . get_site_url()
+			'Referer: ' . get_site_url(),
+			'X-WP-Locale: ' . get_locale()
 		);
 		if ( $headers ) {
 			$all_headers = array_merge( $headers, $all_headers );
@@ -50,7 +51,8 @@ class Query {
 		$all_headers = array(
 			'Content-Type: application/json',
 			'Content-Length: ' . strlen( $data ),
-			'Referer: ' . get_site_url()
+			'Referer: ' . get_site_url(),
+			'X-WP-Locale: ' . get_locale()
 		);
 		if ( $headers ) {
 			$all_headers = array_merge( $headers, $all_headers );
