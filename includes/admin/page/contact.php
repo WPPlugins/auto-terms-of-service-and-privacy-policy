@@ -6,10 +6,15 @@ namespace wpautoterms\admin\page;
 use wpautoterms\admin\action\Send_Message;
 
 class Contact extends Base {
+	const EP_MESSAGE = 'contact/v2/message_prepare';
 	/**
 	 * @var Send_Message
 	 */
 	public $action;
+
+	public function api_endpoint() {
+		return WPAUTOTERMS_API_URL . static::EP_MESSAGE;
+	}
 
 	public function enqueue_scripts() {
 		parent::enqueue_scripts();

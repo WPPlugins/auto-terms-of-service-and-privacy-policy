@@ -3,13 +3,15 @@ jQuery(document).ready(function () {
     var SITE_INFO_SHORT = 1;
     var SITE_INFO_EXTENDED = 2;
     var PREVIEW_SIZE = 80;
+    var valid = false;
 
     var FORM = jQuery("#wpautoterms_contact");
     var EMAIL_NOTICE = FORM.find("[data-name='email'][data-type='notice']");
     var FORM_NOTICE = FORM.find("[data-name='form'][data-type='notice']");
     var URL_NOTICE = FORM.find("[data-name='site_url'][data-type='notice']");
-    var SITE_INFO_SELECTOR = FORM.find("[name='site_info']");
-    var SITE_INFO = FORM.find("[data-name='site_info'][data-type='info']");
+    var SITE_INFO_SELECTOR = FORM.find("[name='site_info_preview']");
+    var SITE_INFO_TEXT = FORM.find("[name='site_info']");
+    var SITE_INFO = FORM.find("[data-name='site_info_preview'][data-type='info']");
     var SITE_INFO_TEMPLATE = wp.template("wpautoterms-site-info");
     var SUBMIT = FORM.find("input[type='submit']");
     var SENDING = jQuery("#wpautoterms_sending");
@@ -28,6 +30,7 @@ jQuery(document).ready(function () {
 
     function validate() {
         var data = collectData();
+        SITE_INFO_TEXT.val(data.site_info_text);
         var formError = data.site_url.length < 1 || data.site_name.length < 1 || data.email.length < 1 || data.text.length < 1;
         var emailError = data.email.split('@').length !== 2;
         var urlError = data.site_url.split("..").length > 1 || data.site_url.split(".").length < 2;
@@ -42,7 +45,9 @@ jQuery(document).ready(function () {
     }
 
     function submit(e) {
-        e.preventDefault();
+        if (valid) {
+            return true;
+        }
         var data = collectData();
         SUBMIT.prop('disabled', 'disabled');
         SENDING.show();
@@ -54,7 +59,12 @@ jQuery(document).ready(function () {
             if (typeof response !== "object") {
                 alert(response);
             } else {
-                wpautoterms.setNotice(response.message, "updated " + (response.sent ? 'notice' : 'error'));
+                if (response.valid) {
+                    valid = true;
+                    FORM.submit();
+                } else {
+                    wpautoterms.setNotice(response.message, "updated error");
+                }
             }
         }).fail(function (error) {
             console.log(error);
@@ -64,6 +74,7 @@ jQuery(document).ready(function () {
             SENDING.hide();
             validate();
         });
+        return false;
     }
 
     function createExpanders(node) {
@@ -101,7 +112,7 @@ jQuery(document).ready(function () {
         });
     }
 
-    FORM.find("input[type='submit']").click(submit);
+    FORM.submit(submit);
     FORM.find("input,textarea").on("input", validate).keyup(validate);
     SITE_INFO_SELECTOR.change(function () {
         var value = SITE_INFO_SELECTOR.val();

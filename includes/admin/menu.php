@@ -59,7 +59,6 @@ abstract class Menu {
 		$contact = new page\Contact( static::PAGE_CONTACT, __( 'Contact', WPAUTOTERMS_SLUG ) );
 		$sm = new Send_Message( 'manage_options', null, $contact->id(), null,
 			__( 'Access denied', WPAUTOTERMS_SLUG ), true );
-		$sm->set_contact( new api\Contact( $query ) );
 		$contact->action = $sm;
 
 		static::$_pages = array(

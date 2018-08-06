@@ -4,7 +4,7 @@ Tags: gdpr, privacy policy, terms and conditions, terms of service, terms of use
 Requires at least: 4.2
 Tested up to: 4.9.7
 Requires PHP: 5.3
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPL version 3 or any later version
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -113,6 +113,15 @@ Installing the plugin is easy. Just follow these steps:
 
 == Changelog ==
 
+= Version 2.1.3 =
+* Aug 6, 2018
+* Bugfix for "Plugin does not have a valid header"
+* Use a new type of contact form
+
+= Version 2.1.2 =
+* Aug 3, 2018
+* Bugfixes for contact form
+
 = Version 2.1.1 =
 * Aug 2, 2018
 * Require a minimum of PHP 5.3 
@@ -130,7 +139,7 @@ Installing the plugin is easy. Just follow these steps:
 * Bugfixes for version 2.0.0
 
 = Version 2.0.0 =
-* Aug 1, 2018
+* Aug 1, 2018 *
 * Update to version 2.0.0
 * Complete revamp of Auto Terms of Service and Privacy Policy plugin into our new WP AutoTerms plugin
 * Compatibility with Auto Terms of Service and Privacy Policy 1.8.2

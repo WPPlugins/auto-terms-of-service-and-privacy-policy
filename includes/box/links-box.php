@@ -35,7 +35,7 @@ class Links_Box extends Box {
 
 	public function defaults() {
 		return array(
-			$this->id() => true,
+			$this->id() => false,
 			$this->id() . '_bg_color' => '#ffffff',
 			$this->id() . '_font' => 'Arial, sans-serif',
 			$this->id() . '_font_size' => '14px',

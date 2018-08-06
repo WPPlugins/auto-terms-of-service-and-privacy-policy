@@ -8,20 +8,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 $current_user = wp_get_current_user();
 $data = $page->action->get_data();
-$result = false;
-$message = '';
 $site_name = Options::get_option( Options::OPTION_SITE_NAME );
 $site_url = Options::get_option( Options::OPTION_SITE_URL );
 $email = $current_user->user_email;
 $site_info = Send_Message::DEFAULT_SITE_INFO;
 $text = '';
+$is_error = isset( $_GET['error'] ) ? (bool) $_GET['error'] : false;
+$message = isset( $_GET['message'] ) ? esc_html( $_GET['message'] ) : '';
 if ( ! empty( $data ) ) {
-	if ( isset( $data['sent'] ) ) {
-		$result = $data['sent'];
-	}
-	if ( isset( $data['message'] ) ) {
-		$message = $data['message'];
-	}
 	if ( isset( $data['site_name'] ) ) {
 		$site_name = $data['site_name'];
 	}
@@ -44,17 +38,18 @@ if ( ! empty( $data ) ) {
     <div id="wpautoterms_notice">
 		<?php
 		if ( ! empty( $message ) ) {
-			echo '<div class="updated ' . ( $result ? 'notice' : 'error' ) .
+			echo '<div class="updated ' . ( $is_error ? 'error' : 'notice' ) .
 			     ' is-dismissible"><p><strong>' . $message . '</strong></p></div>';
 		} ?>
     </div>
     <div id="poststuff">
-
         <div class="postbox-container">
-            <form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post"
+            <form action="<?php echo esc_url( $page->api_endpoint() ); ?>" method="post"
                   id="wpautoterms_contact">
-                <input type="hidden" name="action" value="<?php echo esc_attr( $page->id() ); ?>">
-                <input type="hidden" name="nonce" value="<?php echo esc_attr( $page->action->nonce() ); ?>">
+                <input type="hidden" name="site_info" value=""/>
+                <input type="hidden" name="locale" value="<?php echo esc_attr( get_locale() ); ?>"/>
+                <input type="hidden" name="ret_url" value="<?php
+				echo esc_url( admin_url( 'edit.php?post_type=' . WPAUTOTERMS_CPT . '&page=' . $page->id() ) ); ?>">
                 <table class="form-table">
                     <tbody>
                     <tr>
@@ -83,8 +78,8 @@ if ( ! empty( $data ) ) {
                         </td>
                     </tr>
                     <tr>
-                        <th scope="row"><label for="site_info">Site info</label></th>
-                        <td><select data-pending="1" name="site_info" id="site_info"><?php
+                        <th scope="row"><label for="site_info_preview">Site info</label></th>
+                        <td><select data-pending="1" name="site_info_preview" id="site_info_preview"><?php
 								foreach ( $page->action->site_info_options() as $option => $label ) {
 									?>
                                     <option value="<?php echo $option; ?>"<?php
@@ -99,7 +94,7 @@ if ( ! empty( $data ) ) {
                             <span data-type="notice">
                                 <?php _e( 'Consider choosing extended if you are submitting a bug.', WPAUTOTERMS_SLUG ); ?>
                             </span>
-                            <div class="wpautoterms-hidden wpautoterms-option-info" data-name="site_info"
+                            <div class="wpautoterms-hidden wpautoterms-option-info" data-name="site_info_preview"
                                  data-type="info"></div>
                         </td>
                     </tr>
@@ -122,9 +117,10 @@ if ( ! empty( $data ) ) {
                 </table>
                 <div class="wpautoterms-hidden wpautoterms-form-errors" data-name="form"
                      data-type="notice"><?php _e( 'Please, fill all form fields to submit.', WPAUTOTERMS_SLUG ); ?></div>
+                <div><?php _e( 'You will be redirected to WPAutoTerms website to complete form submission.', WPAUTOTERMS_SLUG ); ?></div>
 
                 <p class="submit">
-                    <input name="submit" id="submit" data-pending="1" class="button button-primary" value="Send message"
+                    <input name="submit_button" data-pending="1" class="button button-primary" value="Send message"
                            type="submit">
                     <span class="wpautoterms-hidden" id="wpautoterms_sending">
                         <?php _e( 'Sending...', WPAUTOTERMS_SLUG ); ?>
@@ -138,14 +134,14 @@ if ( ! empty( $data ) ) {
 	<?php _e( 'What will be sent:', WPAUTOTERMS_SLUG ); ?>
     <strong id="wpautoterms_short_info">{{ data.preview }}</strong>
     <# if (data.full!==null){ #>
-        <a href="#" data-type="expander"
-           data-target="#wpautoterms_full_info,#wpautoterms_short_info,#wpautoterms_hide_title,#wpautoterms_show_title">
-            <span id="wpautoterms_show_title"><?php _e( 'Show all', WPAUTOTERMS_SLUG ); ?></span>
-            <span class="wpautoterms-hidden"
-                  id="wpautoterms_hide_title"><?php _e( '(hide)', WPAUTOTERMS_SLUG ); ?></span>
-        </a>
-        <div class="wpautoterms-hidden" id="wpautoterms_full_info">
-            <pre id="site_info_text">{{ data.full }}</pre>
-        </div>
-        <# } #>
+    <a href="#" data-type="expander"
+       data-target="#wpautoterms_full_info,#wpautoterms_short_info,#wpautoterms_hide_title,#wpautoterms_show_title">
+        <span id="wpautoterms_show_title"><?php _e( 'Show all', WPAUTOTERMS_SLUG ); ?></span>
+        <span class="wpautoterms-hidden"
+              id="wpautoterms_hide_title"><?php _e( '(hide)', WPAUTOTERMS_SLUG ); ?></span>
+    </a>
+    <div class="wpautoterms-hidden" id="wpautoterms_full_info">
+        <pre id="site_info_text">{{ data.full }}</pre>
+    </div>
+    <# } #>
 </script>

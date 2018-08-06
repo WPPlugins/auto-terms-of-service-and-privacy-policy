@@ -4,7 +4,6 @@ namespace wpautoterms\admin\action;
 
 
 use wpautoterms\Action_Base;
-use wpautoterms\api\Contact;
 
 class Send_Message extends Action_Base {
 	const SITE_INFO_NONE = 0;
@@ -17,11 +16,6 @@ class Send_Message extends Action_Base {
 
 	const TRANSIENT_EXPIRATION = 90;
 	protected $_data = null;
-
-	/**
-	 * @var Contact
-	 */
-	protected $_contact;
 
 	public function site_info_options() {
 		return array(
@@ -55,18 +49,16 @@ class Send_Message extends Action_Base {
 		return static::MAX_TEXT_LENGTH;
 	}
 
-	public function set_contact( Contact $contact ) {
-		$this->_contact = $contact;
-	}
-
 	protected function _handle( $admin_post ) {
+		if ( $admin_post ) {
+			wp_die( 'Not supported.' );
+		}
 		$message = '';
 		$site_name = static::_request_var( 'site_name' );
 		$site_url = static::_request_var( 'site_url' );
 		$email = static::_request_var( 'email' );
 		$text = static::_request_var( 'text' );
 		$site_info = static::_request_var( 'site_info' );
-		$site_info_text = static::_request_var( 'site_info_text' );
 		if ( empty( $site_name ) || empty( $site_url ) || empty( $email ) || empty( $text ) ) {
 			$message = __( 'Please, fill all form fields to submit.', WPAUTOTERMS_SLUG );
 		} else if ( count( explode( '@', $email ) ) != 2 ) {
@@ -75,43 +67,20 @@ class Send_Message extends Action_Base {
 			$message = __( 'Wrong URL', WPAUTOTERMS_SLUG );
 		}
 
-		if ( empty( $message ) ) {
-			if ( empty( $site_info_text ) ) {
-				$info = $this->site_info();
-				if ( isset( $info[ $site_info ] ) ) {
-					$site_info_text = $info[ $site_info ];
-				} else {
-					$site_info_text = 'Wrong site info option: ' . $site_info;
-				}
-			}
-			$fn = function_exists( 'mb_substr' ) ? 'mb_substr' : 'substr';
-			$site_info_text = $fn( $site_info_text, 0, $this->max_text_length() );
-			$this->_contact->send( $site_name, $site_url, $email, $text, $site_info_text );
-			if ( ! $this->_contact->success() ) {
-				$message = sprintf( __( 'Message was not sent: %s', WPAUTOTERMS_SLUG ), $this->_contact->error_message() );
-			}
-		}
 		$result = empty( $message );
-		if ( $result ) {
-			$message = __( 'Message was sent.', WPAUTOTERMS_SLUG );
-		}
 		$ret = array(
 			'message' => $message,
-			'sent' => $result,
+			'valid' => $result,
 		);
-		if ( $admin_post ) {
-			if ( ! $result ) {
-				$ret['site_name'] = $site_name;
-				$ret['site_url'] = $site_url;
-				$ret['email'] = $email;
-				$ret['text'] = $text;
-				$ret['site_info'] = $site_info;
-			}
-			set_transient( $this->_transient_name(), $ret, static::TRANSIENT_EXPIRATION );
-			wp_redirect( wp_get_referer() );
-		} else {
-			wp_send_json( $ret );
-		}
+		$data = array(
+			'site_name' => $site_name,
+			'site_url' => $site_url,
+			'email' => $email,
+			'text' => $text,
+			'site_info' => $site_info
+		);
+		set_transient( $this->_transient_name(), $data, static::TRANSIENT_EXPIRATION );
+		wp_send_json( $ret );
 	}
 
 	protected function _transient_name() {
