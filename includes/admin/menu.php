@@ -60,10 +60,12 @@ abstract class Menu {
 		$sm = new Send_Message( 'manage_options', null, $contact->id(), null,
 			__( 'Access denied', WPAUTOTERMS_SLUG ), true );
 		$contact->action = $sm;
+		$sp = new Settings_Page( static::PAGE_SETTINGS, __( 'Settings', WPAUTOTERMS_SLUG ) );
+		$sp->set_license( $license );
 
 		static::$_pages = array(
 			new Compliancekits( static::PAGE_COMPLIANCE_KITS, __( 'Compliance Kits', WPAUTOTERMS_SLUG ), $license ),
-			new Settings_Page( static::PAGE_SETTINGS, __( 'Settings', WPAUTOTERMS_SLUG ) ),
+			$sp,
 			$ls,
 			new Legacy_Settings( static::PAGE_LEGACY_SETTINGS, __( 'Legacy Auto TOS & PP', WPAUTOTERMS_SLUG ) ),
 			$contact,
@@ -79,7 +81,7 @@ abstract class Menu {
 					}
 				}
 			}
-			update_option( WPAUTOTERMS_OPTION_PREFIX . 'options_activated', true );
+			update_option( WPAUTOTERMS_OPTION_PREFIX . WPAUTOTERMS_OPTION_ACTIVATED, true );
 		}
 		add_action( 'admin_init', array( __CLASS__, 'register_settings' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'admin_menu' ) );

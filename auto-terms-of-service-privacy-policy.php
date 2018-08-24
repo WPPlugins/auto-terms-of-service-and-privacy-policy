@@ -5,7 +5,7 @@ Plugin URI: https://wpautoterms.com
 Description: Create Privacy Policy (Simple or GDPR), Terms & Conditions, Disclaimers and more. Compliance Kits to help you be compliant with the law. 
 Author: WP AutoTerms
 Author URI: https://wpautoterms.com
-Version: 2.1.3
+Version: 2.1.4
 License: GPLv2 or later
 Text Domain: wpautoterms
 Domain Path:  /languages
@@ -51,9 +51,33 @@ define( 'WPAUTOTERMS_TAG', 'wpautoterms' );
 define( 'WPAUTOTERMS_SLUG', 'wpautoterms' );
 define( 'WPAUTOTERMS_OPTION_PREFIX', WPAUTOTERMS_SLUG . '_' );
 define( 'WPAUTOTERMS_LEGAL_PAGES_DIR', 'legal-pages' . DIRECTORY_SEPARATOR );
-define( 'WPAUTOTERMS_VERSION', '1.9.0' );
 define( 'WPAUTOTERMS_OPTION_ACTIVATED', 'activated' );
 define( 'WPAUTOTERMS_LICENSE_RECHECK_TIME', 24 * 60 * 60 );
+
+function get_version( $file_name ) {
+
+	$fh = fopen( $file_name, "r" );
+	if ( $fh ) {
+		$cmp = 'Version:';
+		$len = strlen( $cmp );
+		while ( true ) {
+			$line = fgets( $fh );
+			if ( $line === false ) {
+				break;
+			}
+			$line = ltrim( $line );
+			if ( strncasecmp( $line, $cmp, $len ) === 0 ) {
+				return trim( substr( $line, $len ) );
+			}
+		}
+		fclose( $fh );
+	} else {
+		die( 'Unexpected error, fopen failed for ' . $file_name );
+	}
+	die( 'Could not find version in ' . $file_name );
+}
+
+define( 'WPAUTOTERMS_VERSION', get_version( __FILE__ ) );
 
 require_once WPAUTOTERMS_PLUGIN_DIR . 'api.php';
 require_once WPAUTOTERMS_PLUGIN_DIR . 'deactivate.php';

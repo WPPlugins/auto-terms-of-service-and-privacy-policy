@@ -70,8 +70,8 @@ class Agreement {
 				$args['state'] = '';
 			}
 		} else {
-			$args['country'] = Options::get_option( Options::OPTION_COUNTRY );
-			$args['state'] = Options::get_option( Options::OPTION_STATE );
+			$args['country'] = Options::get_option( Options::COUNTRY );
+			$args['state'] = Options::get_option( Options::STATE );
 		}
 		$headers = array( WPAUTOTERMS_API_KEY_HEADER . ': ' .  $this->_license->api_key() );
 		$resp = $this->_query->post_json( static::_EP_AGREEMENT . $agreement_id . '/', $args, $headers );
@@ -98,8 +98,8 @@ class Agreement {
 		$headers = array( WPAUTOTERMS_API_KEY_HEADER . ': ' .  $this->_license->api_key() );
 		$data = array(
 			'name' => $agreement_id,
-			'country' => Options::get_option( Options::OPTION_COUNTRY ),
-			'state' => Options::get_option( Options::OPTION_STATE ),
+			'country' => Options::get_option( Options::COUNTRY ),
+			'state' => Options::get_option( Options::STATE ),
 			'lang' => 'en',
 		);
 		$resp = $this->_query->get( Util::format( static::_EP_WIZARD, $data ), $params, $headers );

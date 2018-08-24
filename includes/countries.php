@@ -101,8 +101,8 @@ abstract class Countries {
 			false, false, true );
 
 		wp_localize_script( WPAUTOTERMS_SLUG . '_countries', 'wpautotermsCountry', array(
-			'country' => Options::get_option( Options::OPTION_COUNTRY ),
-			'state' => Options::get_option( Options::OPTION_STATE ),
+			'country' => Options::get_option( Options::COUNTRY ),
+			'state' => Options::get_option( Options::STATE ),
 			'locale' => $ret[1]
 		) );
 	}

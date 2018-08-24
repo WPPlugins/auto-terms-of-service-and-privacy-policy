@@ -3,23 +3,44 @@
 namespace wpautoterms\admin;
 
 class Options {
-	const OPTION_SITE_NAME = 'site_name';
-	const OPTION_SITE_URL = 'site_url';
-	const OPTION_COMPANY_NAME = 'company_name';
-	const OPTION_COUNTRY = 'country';
-	const OPTION_STATE = 'state';
+	const SITE_NAME = 'site_name';
+	const SITE_URL = 'site_url';
+	const COMPANY_NAME = 'company_name';
+	const COUNTRY = 'country';
+	const STATE = 'state';
+	const LEGAL_PAGES_SLUG = 'legal_pages_slug';
+	protected static $_defaults;
 
 	public static function all_options() {
 		return array(
-			static::OPTION_SITE_NAME,
-			static::OPTION_SITE_URL,
-			static::OPTION_COMPANY_NAME,
-			static::OPTION_COUNTRY,
-			static::OPTION_STATE
+			static::SITE_NAME,
+			static::SITE_URL,
+			static::COMPANY_NAME,
+			static::COUNTRY,
+			static::STATE,
+			static::LEGAL_PAGES_SLUG
 		);
 	}
 
-	public static function get_option( $name, $default = null ) {
+	public static function default_value( $name ) {
+		if ( static::$_defaults === null ) {
+			$blogname = get_option( 'blogname' );
+			static::$_defaults = array(
+				Options::SITE_NAME => $blogname,
+				Options::SITE_URL => get_option( 'siteurl' ),
+				Options::COMPANY_NAME => $blogname,
+				Options::COUNTRY => '',
+				Options::STATE => '',
+				Options::LEGAL_PAGES_SLUG => 'wpautoterms'
+			);
+		}
+
+		return static::$_defaults[ $name ];
+	}
+
+	public static function get_option( $name, $no_default = false ) {
+		$default = $no_default ? null : static::default_value( $name );
+
 		return get_option( WPAUTOTERMS_OPTION_PREFIX . $name, $default );
 	}
 

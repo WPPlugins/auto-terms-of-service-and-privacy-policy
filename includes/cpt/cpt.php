@@ -2,6 +2,8 @@
 
 namespace wpautoterms\cpt;
 
+use wpautoterms\admin\Options;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -15,6 +17,7 @@ abstract class CPT {
 	static function init() {
 		add_action( 'init', array( __CLASS__, 'add_caps' ) );
 		add_filter( 'map_meta_cap', array( __CLASS__, 'map_meta_cap' ), 10, 4 );
+		add_filter( 'theme_' . WPAUTOTERMS_CPT . '_templates', array( __CLASS__, 'filter_templates' ), 10, 2 );
 	}
 
 	static function get_default_caps() {
@@ -71,8 +74,8 @@ abstract class CPT {
 
 		$args = array(
 			'labels' => $labels,
-			'hierarchical' => false,
-			'supports' => array( 'title', 'editor', 'revisions' ),
+			'hierarchical' => true,
+			'supports' => array( 'title', 'editor', 'revisions', 'page-attributes' ),
 			'public' => true,
 			'show_ui' => true,
 			//'show_in_nav_menus'   => false,
@@ -82,7 +85,7 @@ abstract class CPT {
 			'has_archive' => true,
 			'query_var' => true,
 			'can_export' => true,
-			'rewrite' => array( 'slug' => 'wpautoterms' ),
+			'rewrite' => array( 'slug' => Options::get_option( Options::LEGAL_PAGES_SLUG ) ),
 			'map_meta_cap' => true,
 			'capability_type' => array( WPAUTOTERMS_CAP_SINGULAR, WPAUTOTERMS_CAP_PLURAL ),
 			'menu_icon' => WPAUTOTERMS_PLUGIN_URL . 'images/icon.png',
@@ -137,6 +140,16 @@ abstract class CPT {
 
 		return $caps;
 
+	}
+
+	/**
+	 * @param [] $post_templates
+	 * @param \WP_Theme $theme
+	 *
+	 * @return array
+	 */
+	static function filter_templates( $post_templates, $theme ) {
+		return array_merge( $post_templates, $theme->get_page_templates() );
 	}
 
 }

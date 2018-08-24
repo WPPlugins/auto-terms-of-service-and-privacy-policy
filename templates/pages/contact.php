@@ -8,8 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 $current_user = wp_get_current_user();
 $data = $page->action->get_data();
-$site_name = Options::get_option( Options::OPTION_SITE_NAME );
-$site_url = Options::get_option( Options::OPTION_SITE_URL );
+$site_name = Options::get_option( Options::SITE_NAME );
+$site_url = Options::get_option( Options::SITE_URL );
 $email = $current_user->user_email;
 $site_info = Send_Message::DEFAULT_SITE_INFO;
 $text = '';
@@ -116,8 +116,8 @@ if ( ! empty( $data ) ) {
                     </tbody>
                 </table>
                 <div class="wpautoterms-hidden wpautoterms-form-errors" data-name="form"
-                     data-type="notice"><?php _e( 'Please, fill all form fields to submit.', WPAUTOTERMS_SLUG ); ?></div>
-                <div><?php _e( 'You will be redirected to WPAutoTerms website to complete form submission.', WPAUTOTERMS_SLUG ); ?></div>
+                     data-type="notice"><?php _e( 'Please fill in the required information in order to send the message.', WPAUTOTERMS_SLUG ); ?></div>
+                <div><?php _e( 'You will be redirected to WPAutoTerms website to complete this form submission.', WPAUTOTERMS_SLUG ); ?></div>
 
                 <p class="submit">
                     <input name="submit_button" data-pending="1" class="button button-primary" value="Send message"

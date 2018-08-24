@@ -13,7 +13,7 @@ use wpautoterms\api\License;
 use wpautoterms\api\Query;
 use wpautoterms\Countries;
 use wpautoterms\cpt\Admin_Columns;
-use wpautoterms\admin\page\Legacy_Settings;
+use wpautoterms\Upgrade;
 use wpautoterms\Wpautoterms;
 
 define( 'WPAUTOTERMS_API_KEY_HEADER', 'X-WpAutoTerms-ApiKey' );
@@ -37,40 +37,20 @@ abstract class Admin {
 		static::$_license = $license;
 		static::$_query = $query;
 		add_action( 'init', array( __CLASS__, 'action_init' ) );
+		new Slug_Helper();
+		new Upgrade();
 	}
 
-	public static function upgrade_from_tos_pp() {
-		$options = get_option( Menu::AUTO_TOS_OPTIONS, false );
-		update_option( WPAUTOTERMS_OPTION_PREFIX . Menu::LEGACY_OPTIONS, $options !== false );
-		if ( $options === false ) {
-			return;
-		}
-		$transform = array_keys( Legacy_Settings::all_options() );
-		foreach ( $transform as $k ) {
-			if ( isset( $options[ $k ] ) ) {
-				$v = $options[ $k ];
-			} else {
-				$v = '';
-			}
-			update_option( WPAUTOTERMS_OPTION_PREFIX . $k, $v );
-		}
-	}
 
 	public static function action_init() {
-		if ( ! get_option( WPAUTOTERMS_OPTION_PREFIX . WPAUTOTERMS_OPTION_ACTIVATED ) ) {
-			flush_rewrite_rules();
-			update_option( WPAUTOTERMS_OPTION_PREFIX . WPAUTOTERMS_OPTION_ACTIVATED, true );
-			$version = get_option( WPAUTOTERMS_OPTION_PREFIX . Menu::VERSION );
-			if ( $version != WPAUTOTERMS_VERSION ) {
-				static::upgrade_from_tos_pp();
-				update_option( WPAUTOTERMS_OPTION_PREFIX . Menu::VERSION, WPAUTOTERMS_VERSION );
-			}
-		}
 		add_action( 'add_meta_boxes', array( __CLASS__, 'add_meta_boxes' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_scripts' ) );
 		add_filter( 'post_row_actions', array( __CLASS__, 'row_actions' ), 10, 2 );
+		add_filter( 'pre_update_option', array( __CLASS__, 'fix_update' ), 10, 3 );
 		add_filter( 'get_sample_permalink_html', array( __CLASS__, 'remove_permalink' ), 10, 5 );
 		add_action( 'edit_form_top', array( __CLASS__, 'edit_form_top' ) );
+
+		Notices::init( WPAUTOTERMS_OPTION_PREFIX . 'notices' );
 
 		$recheck_action = new Recheck_License( 'manage_options', null, '', null, __( 'Access denied', WPAUTOTERMS_SLUG ) );
 		$recheck_action->set_license_query( static::$_license );
@@ -135,6 +115,15 @@ abstract class Admin {
 				}
 			}
 		}
+	}
+
+	public static function fix_update( $value, $name, $old_value ) {
+		if ( $name !== WPAUTOTERMS_OPTION_PREFIX . Options::LEGAL_PAGES_SLUG ) {
+			return $value;
+		}
+
+		return static::$_license->status() === License::STATUS_FREE ?
+			Options::default_value( Options::LEGAL_PAGES_SLUG ) : $value;
 	}
 
 	public static function row_actions( $actions, $post ) {
