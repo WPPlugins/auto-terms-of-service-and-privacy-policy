@@ -8,7 +8,7 @@ use wpautoterms\admin\page\Legacy_Settings;
 
 class Upgrade {
 	public function __construct() {
-		add_action( 'plugins_loaded', array( $this, 'run' ) );
+		add_action( 'init', array( $this, 'run' ) );
 	}
 
 	public function run() {

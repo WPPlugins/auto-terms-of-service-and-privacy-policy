@@ -35,11 +35,12 @@ class Send_Message extends Action_Base {
 			return $x['Name'] . ': ' . $x['Version'] . ' (' . $x['PluginURI'] . ')';
 		}, get_plugins() );
 
+		$prefix = 'Plugin version: ' . WPAUTOTERMS_VERSION . "\nPHP version: " . phpversion();
+
 		return array(
 			static::SITE_INFO_NONE => '',
-			static::SITE_INFO_SHORT => 'PHP version: ' . phpversion() . "\nWP version: " . $wp_version . "\nWPDB version: " . $wp_db_version,
-			static::SITE_INFO_EXTENDED => 'PHP version: ' . phpversion() .
-			                              "\nPHP extensions:\n" . join( "\n", $ext ) .
+			static::SITE_INFO_SHORT => $prefix . "\nWP version: " . $wp_version . "\nWPDB version: " . $wp_db_version,
+			static::SITE_INFO_EXTENDED => $prefix . "\nPHP extensions:\n" . join( "\n", $ext ) .
 			                              "\nWP version: " . $wp_version . "\nWPDB version: " . $wp_db_version .
 			                              "\nWP plugins:\n" . join( "\n", $plugins ),
 		);
