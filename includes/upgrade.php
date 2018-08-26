@@ -5,6 +5,7 @@ namespace wpautoterms;
 use wpautoterms\admin\Menu;
 use wpautoterms\admin\Options;
 use wpautoterms\admin\page\Legacy_Settings;
+use wpautoterms\admin\page\Settings_Base;
 
 class Upgrade {
 	public function __construct() {
@@ -13,6 +14,19 @@ class Upgrade {
 
 	public function run() {
 		if ( ! get_option( WPAUTOTERMS_OPTION_PREFIX . WPAUTOTERMS_OPTION_ACTIVATED ) ) {
+			/**
+			 * @var $page \wpautoterms\admin\page\Base
+			 */
+			foreach ( Menu::$pages as $page ) {
+				if ( $page instanceof Settings_Base ) {
+					$d = $page->defaults();
+					if ( ! empty( $d ) ) {
+						foreach ( $d as $k => $v ) {
+							add_option( WPAUTOTERMS_OPTION_PREFIX . $k, $v );
+						}
+					}
+				}
+			}
 			flush_rewrite_rules();
 			update_option( WPAUTOTERMS_OPTION_PREFIX . WPAUTOTERMS_OPTION_ACTIVATED, true );
 		}

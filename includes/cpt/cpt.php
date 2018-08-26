@@ -15,7 +15,7 @@ define( 'WPAUTOTERMS_CAP_PLURAL', WPAUTOTERMS_SLUG . '_pages' );
 abstract class CPT {
 
 	static function init() {
-		add_action( 'init', array( __CLASS__, 'add_caps' ) );
+		add_action( 'init', array( __CLASS__, 'add_caps' ), 0 );
 		add_filter( 'map_meta_cap', array( __CLASS__, 'map_meta_cap' ), 10, 4 );
 		add_filter( 'theme_' . WPAUTOTERMS_CPT . '_templates', array( __CLASS__, 'filter_templates' ), 10, 2 );
 	}

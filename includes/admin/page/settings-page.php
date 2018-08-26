@@ -115,6 +115,7 @@ class Settings_Page extends Settings_Base {
 	public function defaults() {
 		return array_reduce( Options::all_options(), function ( $acc, $x ) {
 			$acc[ $x ] = Options::default_value( $x );
+			return $acc;
 		}, array() );
 	}
 
