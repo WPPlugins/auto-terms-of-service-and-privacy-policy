@@ -52,7 +52,7 @@ abstract class Menu {
 		);
 	}
 
-	public static function init( api\License $license, api\Query $query ) {
+	public static function init( api\License $license ) {
 		$ls = new License_Settings( static::PAGE_LICENSE_SETTINGS, __( 'License Settings', WPAUTOTERMS_SLUG ),
 			__( 'License', WPAUTOTERMS_SLUG ) );
 		$ls->set_license( $license );

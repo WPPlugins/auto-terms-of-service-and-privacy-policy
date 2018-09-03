@@ -18,7 +18,6 @@ use wpautoterms\Wpautoterms;
 
 define( 'WPAUTOTERMS_API_KEY_HEADER', 'X-WpAutoTerms-ApiKey' );
 
-// TODO: refactor, extract classes with less responsibilities
 abstract class Admin {
 	/**
 	 * @var  License
@@ -41,7 +40,6 @@ abstract class Admin {
 		new Upgrade();
 	}
 
-
 	public static function action_init() {
 		add_action( 'add_meta_boxes', array( __CLASS__, 'add_meta_boxes' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_scripts' ) );
@@ -60,7 +58,7 @@ abstract class Admin {
 		static::$_warning_action->set_option_name( 'settings_warning_disable' );
 
 		Admin_Columns::init();
-		Menu::init( static::$_license, static::$_query );
+		Menu::init( static::$_license );
 		static::$_license->check();
 	}
 

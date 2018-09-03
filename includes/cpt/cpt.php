@@ -15,8 +15,12 @@ define( 'WPAUTOTERMS_CAP_PLURAL', WPAUTOTERMS_SLUG . '_pages' );
 abstract class CPT {
 
 	static function init() {
-		add_action( 'init', array( __CLASS__, 'add_caps' ), 0 );
-		add_filter( 'map_meta_cap', array( __CLASS__, 'map_meta_cap' ), 10, 4 );
+		$wp_roles = wp_roles();
+		if ( ! $wp_roles->use_db ) {
+			add_action( 'init', array( __CLASS__, 'add_caps' ), 0 );
+		} else {
+			add_action( 'update_option_' . $wp_roles->role_key, array( __CLASS__, 'add_caps' ) );
+		}
 		add_filter( 'theme_' . WPAUTOTERMS_CPT . '_templates', array( __CLASS__, 'filter_templates' ), 10, 2 );
 	}
 
@@ -96,50 +100,26 @@ abstract class CPT {
 	}
 
 	static function add_caps() {
-
-		global $wp_roles;
-		if ( ! isset( $wp_roles ) ) {
-			$wp_roles = new \WP_Roles;
-		}
+		$wp_roles = wp_roles();
 
 		$default_caps = static::get_default_caps();
-		foreach ( $wp_roles->role_names as $role => $label ) {
-
-			if ( array_key_exists( $role, $default_caps ) ) {
-				$caps = $default_caps[ $role ];
+		/**
+		 * @var $role \WP_Role
+		 */
+		foreach ( $wp_roles->role_objects as $role ) {
+			$role_name = $role->name;
+			if ( array_key_exists( $role_name, $default_caps ) ) {
+				$caps = $default_caps[ $role_name ];
 			} else {
 				$caps = $default_caps['subscriber'];
 			}
-
+			$mo = $role->has_cap( 'manage_options' );
 			foreach ( $caps as $cap => $grant ) {
-
-				if ( ! isset( $wp_roles->roles[ $role ]['capabilities'][ $cap ] ) ) {
-					$wp_roles->add_cap( $role, $cap, $grant );
+				if ( ! isset( $wp_roles->roles[ $role_name ]['capabilities'][ $cap ] ) ) {
+					$wp_roles->add_cap( $role_name, $cap, $grant || $mo );
 				}
-
 			}
 		}
-	}
-
-	static function map_meta_cap( $caps, $cap, $userID, $args = null ) {
-
-		$cpt = get_post_type_object( WPAUTOTERMS_CPT );
-		if ( ! $cpt ) {
-			return $caps;
-		}
-
-		/*
-		switch ( $cap ) {
-		case 'edit_' . static::CAP_SINGULAR:
-			if ( false ) { // deny condition
-				$caps[] = 'do_not_allow';
-			}
-			break;
-		}
-		*/
-
-		return $caps;
-
 	}
 
 	/**

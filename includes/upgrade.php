@@ -6,6 +6,7 @@ use wpautoterms\admin\Menu;
 use wpautoterms\admin\Options;
 use wpautoterms\admin\page\Legacy_Settings;
 use wpautoterms\admin\page\Settings_Base;
+use wpautoterms\cpt\CPT;
 
 class Upgrade {
 	public function __construct() {
@@ -28,6 +29,7 @@ class Upgrade {
 				}
 			}
 			flush_rewrite_rules();
+			CPT::add_caps();
 			update_option( WPAUTOTERMS_OPTION_PREFIX . WPAUTOTERMS_OPTION_ACTIVATED, true );
 		}
 		$version = get_option( WPAUTOTERMS_OPTION_PREFIX . Menu::VERSION );
