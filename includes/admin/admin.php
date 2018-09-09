@@ -42,7 +42,7 @@ abstract class Admin {
 
 	public static function action_init() {
 		add_action( 'add_meta_boxes', array( __CLASS__, 'add_meta_boxes' ) );
-		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_scripts' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_scripts' ), 100 );
 		add_filter( 'post_row_actions', array( __CLASS__, 'row_actions' ), 10, 2 );
 		add_filter( 'pre_update_option', array( __CLASS__, 'fix_update' ), 10, 3 );
 		add_filter( 'get_sample_permalink_html', array( __CLASS__, 'remove_permalink' ), 10, 5 );
@@ -138,6 +138,18 @@ abstract class Admin {
 	public static function enqueue_scripts( $page ) {
 		global $post;
 		if ( ! empty( $post ) && ( $post->post_type == WPAUTOTERMS_CPT ) ) {
+			// NOTE: load media scripts in case 3-rd party plugin fails to enqueue them properly.
+			$scripts = wp_scripts();
+			if ( ! empty( $scripts->queue ) ) {
+				$cmp = 'media-';
+				$cmp_len = strlen( $cmp );
+				foreach ( $scripts->queue as $item ) {
+					if ( strncasecmp( $item, $cmp, $cmp_len ) ) {
+						wp_enqueue_media();
+						break;
+					}
+				}
+			}
 			if ( $page == 'edit.php' ) {
 				wp_enqueue_script( WPAUTOTERMS_SLUG . '_row_actions', WPAUTOTERMS_PLUGIN_URL . 'js/row-actions.js',
 					false, false, true );

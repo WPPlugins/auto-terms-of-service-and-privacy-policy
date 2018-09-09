@@ -79,7 +79,7 @@ abstract class CPT {
 		$args = array(
 			'labels' => $labels,
 			'hierarchical' => true,
-			'supports' => array( 'title', 'editor', 'revisions', 'page-attributes' ),
+			'supports' => array( 'title', 'editor', 'revisions', 'page-attributes', 'custom-fields' ),
 			'public' => true,
 			'show_ui' => true,
 			//'show_in_nav_menus'   => false,
