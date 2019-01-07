@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-abstract class Sub_Shortcode {
+abstract class Sub_Shortcode implements I_Shortcode_Handler {
 	protected $_name;
 
 	function __construct( $name ) {
