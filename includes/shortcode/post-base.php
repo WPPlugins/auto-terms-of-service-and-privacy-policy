@@ -10,11 +10,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 abstract class Post_Base extends Sub_Shortcode {
 
-	function handle( $values, $content ) {
-		$k = array_keys( $values );
-		if ( ! empty( $k ) && isset( $values[ $k[0] ] ) ) {
+	public function handle( $values, $content ) {
+		$ex_values = Shortcode::expand_keys( $values );
+		$k = array_keys( $ex_values );
+
+		if ( ! empty( $k ) && isset( $ex_values[ $k[0] ] ) ) {
 			$args = array(
-				'name' => $values[ $k[0] ],
+				'name' => $ex_values[ $k[0] ],
 				'post_status' => 'publish',
 				'numberposts' => 1,
 				'post_type' => CPT::type()

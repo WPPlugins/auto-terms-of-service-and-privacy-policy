@@ -35,7 +35,7 @@ if ( ! empty( $data ) ) {
 ?>
 <div class="wrap">
     <h2><?php echo $page->title(); ?></h2>
-    
+
     <div id="wpautoterms_notice">
 		<?php
 		if ( ! empty( $message ) ) {
@@ -43,23 +43,24 @@ if ( ! empty( $data ) ) {
 			     ' is-dismissible"><p><strong>' . $message . '</strong></p></div>';
 		} ?>
     </div>
-    
+
     <div id="poststuff">
         <div class="wpautoterms-help-page-container">
             <div data-type="accordion" class="wpautoterms-help-page-help">
-    				<?php
-    				  include "help-q-a.php";
-    				?>
+				<?php
+				include "help-q-a.php";
+				?>
             </div>
-            
+
             <div class="wpautoterms-help-page-form-button">
                 <span class="wpautoterms-help-page-no-answer-text"><?php _e( 'Couldn\'t find your answer?', WPAUTOTERMS_SLUG ); ?></span>
-                <input type="button" id="wpautoterms_contact_button" class="button button-primary" value="<?php _e( 'Send us a message', WPAUTOTERMS_SLUG ); ?>">
+                <input type="button" id="wpautoterms_contact_button" class="button button-primary"
+                       value="<?php _e( 'Send us a message', WPAUTOTERMS_SLUG ); ?>">
             </div>
 
             <div id="wpautoterms_form_container" class="wpautoterms-help-page-form">
                 <h3>
-					          <?php _e( 'Send Us a Message', WPAUTOTERMS_SLUG ); ?>
+					<?php _e( 'Send Us a Message', WPAUTOTERMS_SLUG ); ?>
                     <a href="#" id="wpautoterms_form_container_hide">
                         <small class="wpautoterms-small"><?php esc_html_e( 'hide', WPAUTOTERMS_SLUG ); ?></small>
                     </a>
@@ -106,26 +107,28 @@ if ( ! empty( $data ) ) {
 										if ( $site_info === $option ) {
 											echo ' selected';
 										};
-										?>><?php echo ucwords($label); ?></option>
+										?>><?php echo ucwords( $label ); ?></option>
 										<?php
 									}
 									?>
                                 </select>
                                 <p class="wpautoterms-help-page-site-info-notice" data-type="notice">
-                                  <?php _e( 'Please choose Extended if you are submitting a bug so we can troubleshoot it.', WPAUTOTERMS_SLUG ); ?>
+									<?php _e( 'Please choose Extended if you are submitting a bug so we can troubleshoot it.', WPAUTOTERMS_SLUG ); ?>
                                 </p>
-                                <div class="wpautoterms-hidden wpautoterms-option-info" data-name="site_info_preview" data-type="info"></div>
+                                <div class="wpautoterms-hidden wpautoterms-option-info" data-name="site_info_preview"
+                                     data-type="info"></div>
                             </td>
                         </tr>
                         <tr>
                             <th scope="row"><label for="text">Message</label></th>
                             <td>
-                                <textarea name="text" id="text" data-pending="1"><?php echo esc_html( $text ); ?></textarea>
+                                <textarea name="text" id="text"
+                                          data-pending="1"><?php echo esc_html( $text ); ?></textarea>
                                 <div>
                                     <div class="wpautoterms-hidden wpautoterms-option-info wpautoterms-pull-right wpautoterms-clear"
                                          data-target="[name='text']" data-type="char-counter" data-max="<?php
-								echo $page->action->max_text_length();
-								?>"></div>
+									echo $page->action->max_text_length();
+									?>"></div>
                                 </div>
                             </td>
                         </tr>
@@ -136,8 +139,8 @@ if ( ! empty( $data ) ) {
                     <div><?php _e( 'You will be redirected to WPAutoTerms website to complete this form submission.', WPAUTOTERMS_SLUG ); ?></div>
 
                     <p class="submit">
-                        <input name="submit_button" data-pending="1" class="button button-primary" value="<?php _e( 'Send Message', WPAUTOTERMS_SLUG ); ?>"
-                               type="submit">
+                        <input name="submit_button" data-pending="1" class="button button-primary"
+                               value="<?php _e( 'Send Message', WPAUTOTERMS_SLUG ); ?>" type="submit">
                         <span class="wpautoterms-hidden" id="wpautoterms_sending">
                         <?php _e( 'Sending...', WPAUTOTERMS_SLUG ); ?>
                     </span>
@@ -146,7 +149,7 @@ if ( ! empty( $data ) ) {
             </div>
         </div>
     </div>
-    
+
 </div>
 <script type="text/html" id="tmpl-wpautoterms-site-info">
 	<?php _e( 'What will be sent:', WPAUTOTERMS_SLUG ); ?>
