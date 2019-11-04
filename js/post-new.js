@@ -36,7 +36,7 @@ jQuery(document).ready(function ($) {
                 var state;
                 var c = jQuery("#" + args[0] + ":visible");
                 if (c.length) {
-                    if (typeof(args[1]) === "boolean") {
+                    if (typeof (args[1]) === "boolean") {
                         state = c.prop("checked");
                     } else {
                         state = c.val();
@@ -76,6 +76,8 @@ jQuery(document).ready(function ($) {
                     t.val("legal-page-radio-no");
                 }
             });
+            $("input[name=post_title]:not([data-wpautoterms])").remove();
+            return true;
         });
         wpautotermsCountry.initCountrySelector();
         updateDependencies();

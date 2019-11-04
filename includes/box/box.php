@@ -6,6 +6,7 @@ use wpautoterms\admin\action\Toggle_Action;
 use wpautoterms\admin\page;
 use wpautoterms\cpt\CPT;
 use wpautoterms\Frontend;
+use wpautoterms\frontend\Container_Constants;
 use wpautoterms\option\Text_Option;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,7 +21,7 @@ abstract class Box {
 
 	public function __construct( $id, $title, $infotip ) {
 		$this->_id = $id;
-		$this->_action = new Toggle_Action( CPT::edit_cap(), null, $this->enable_action_id() );
+		$this->_action = new Toggle_Action( CPT::edit_cap(), $this->enable_action_id() );
 		$this->_action->set_option_name( $this->_enabled_option() );
 		$this->_title = $title;
 		$this->_infotip = $infotip;
@@ -81,10 +82,10 @@ abstract class Box {
 
 	protected static function _container_classes() {
 		return array(
-			'#' . Frontend::container_id( Frontend::CONTAINER_LOCATION_TOP, Frontend::CONTAINER_TYPE_STATIC ),
-			'#' . Frontend::container_id( Frontend::CONTAINER_LOCATION_TOP, Frontend::CONTAINER_TYPE_FIXED ),
-			'#' . Frontend::container_id( Frontend::CONTAINER_LOCATION_BOTTOM, Frontend::CONTAINER_TYPE_STATIC ),
-			'#' . Frontend::container_id( Frontend::CONTAINER_LOCATION_BOTTOM, Frontend::CONTAINER_TYPE_FIXED )
+			'#' . Frontend::container_id( Container_Constants::LOCATION_TOP, Container_Constants::TYPE_STATIC ),
+			'#' . Frontend::container_id( Container_Constants::LOCATION_TOP, Container_Constants::TYPE_FIXED ),
+			'#' . Frontend::container_id( Container_Constants::LOCATION_BOTTOM, Container_Constants::TYPE_STATIC ),
+			'#' . Frontend::container_id( Container_Constants::LOCATION_BOTTOM, Container_Constants::TYPE_FIXED )
 		);
 	}
 
@@ -138,5 +139,12 @@ abstract class Box {
 			WPAUTOTERMS_PLUGIN_URL . 'js/codemirror-5.42.0/addon/search/matchesonscrollbar.css' );
 
 		wp_enqueue_script( WPAUTOTERMS_SLUG . '_css_hint', WPAUTOTERMS_PLUGIN_URL . 'js/css-hints.js', false, false, true );
+	}
+
+	public function _render_revert_message($option) {
+		\wpautoterms\print_template( 'options/revert-message', array(
+			'option' => $option,
+			'box' => $this
+		) );
 	}
 }

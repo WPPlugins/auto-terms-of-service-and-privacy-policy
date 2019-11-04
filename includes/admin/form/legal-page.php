@@ -46,7 +46,7 @@ class Legal_Page {
 
 	protected function _wizard_text() {
 		return \wpautoterms\print_template( WPAUTOTERMS_LEGAL_PAGES_DIR . 'admin/' . $this->id(),
-			array(), true );
+				array(), true ) . \wpautoterms\print_template( WPAUTOTERMS_LEGAL_PAGES_DIR . 'common', array(), true );
 	}
 
 	public function wizard() {
