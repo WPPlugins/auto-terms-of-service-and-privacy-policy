@@ -185,11 +185,19 @@ abstract class CPT {
 	}
 
 	public static function _extend_query_for_category( \WP_Query $query ) {
+		if ( ! $query->is_main_query() ) {
+			return;
+		}
 		if ( is_category() && $query->is_archive() ) {
-			$query->set( 'post_type', array(
-				'post',
-				static::type()
-			) );
+			if ( isset( $query->query_vars['post_type'] ) ) {
+				$pt = $query->query_vars['post_type'];
+			} else {
+				$pt = array(
+					'post'
+				);
+			}
+			$pt[] = static::type();
+			$query->set( 'post_type', $pt );
 		}
 	}
 }

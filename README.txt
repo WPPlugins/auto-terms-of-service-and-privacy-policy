@@ -4,7 +4,7 @@ Tags: gdpr, privacy policy, terms and conditions, cookie consent, terms of servi
 Requires at least: 4.2
 Tested up to: 5.3
 Requires PHP: 5.3
-Stable tag: 2.2.7
+Stable tag: 2.2.8
 License: GPL version 3 or any later version
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -119,12 +119,17 @@ Installing the plugin is easy. Just follow these steps:
 
 == Changelog ==
 
+= Version 2.2.8 =
+* Nov 10, 2019
+* Fix: Fixed use case when GDPR Privacy Policy couldn't be created
+* Fix: Fix custom query category page interferance with other plugins
+
 = Version 2.2.7 =
 * Nov 4, 2019
-* Feature: Compatibility support for various caching plugins Cookie Notice and Update to Legal pages kits
-* Feature: Add Post Excerpt for Legal Pages
-* Feature: Allow for Legal Page slug to be editable from the edit page directly
-* Feature: Drag & order the links from Links to Legal Pages kit using
+* Feature: Compatibility support with various caching plugins for Cookie Notice and Update to Legal Pages kits
+* Feature: Allow Post Excerpt for Legal Pages
+* Feature: Allow for the Legal Page slug to be editable from the Edit page directly
+* Feature: Drag-to-order links for the Links to Legal Pages kit
 * Fix: Update to Legal Pages notice incorrectly sets the cookie as `undefined`
 * Fix: Bugfix for Legal Pages Widget 
 * Fix: Added National Capital Region (Metro Manila) for Philippines

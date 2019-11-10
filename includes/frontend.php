@@ -87,7 +87,7 @@ abstract class Frontend {
 	}
 
 	public static function enqueue_scripts() {
-		wp_register_style( WPAUTOTERMS_SLUG . '_css', WPAUTOTERMS_PLUGIN_URL . 'css/wpautoterms.css', false );
+		wp_register_style( WPAUTOTERMS_SLUG . '_css', WPAUTOTERMS_PLUGIN_URL . 'css/wpautoterms.css', WPAUTOTERMS_VERSION );
 		wp_enqueue_style( WPAUTOTERMS_SLUG . '_css' );
 	}
 

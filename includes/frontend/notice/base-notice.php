@@ -50,11 +50,7 @@ abstract class Base_Notice {
 	}
 
 	public function enqueue_scripts() {
-		wp_enqueue_script( WPAUTOTERMS_SLUG . '_js',
-			WPAUTOTERMS_PLUGIN_URL . 'js/wpautoterms.js',
-			array( 'jquery', 'wp-util' ),
-			false,
-			true );
+		wp_enqueue_script( WPAUTOTERMS_SLUG . '_js', WPAUTOTERMS_PLUGIN_URL . 'js/wpautoterms.js', array( 'jquery', 'wp-util' ), WPAUTOTERMS_VERSION, true );
 		wp_localize_script( WPAUTOTERMS_SLUG . '_js', 'wpautoterms_js_' . $this->id(), $this->_localize_args() );
 	}
 

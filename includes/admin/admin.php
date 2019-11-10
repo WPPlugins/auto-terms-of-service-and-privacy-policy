@@ -191,12 +191,10 @@ abstract class Admin {
 				}
 			}
 			if ( $page == 'edit.php' ) {
-				wp_enqueue_script( WPAUTOTERMS_SLUG . '_row_actions', WPAUTOTERMS_PLUGIN_URL . 'js/row-actions.js',
-					false, false, true );
+        wp_enqueue_script( WPAUTOTERMS_SLUG . '_row_actions', WPAUTOTERMS_PLUGIN_URL . 'js/row-actions.js', false, WPAUTOTERMS_VERSION, true );
 			}
 			if ( $page == 'post-new.php' && $post->post_status == 'auto-draft' ) {
-				wp_enqueue_script( WPAUTOTERMS_SLUG . '_post_new', WPAUTOTERMS_PLUGIN_URL . 'js/post-new.js',
-					false, false, true );
+				wp_enqueue_script( WPAUTOTERMS_SLUG . '_post_new', WPAUTOTERMS_PLUGIN_URL . 'js/post-new.js', false, WPAUTOTERMS_VERSION, true );
 				$hidden = array();
 				$dependencies = array();
 				/**
@@ -212,15 +210,15 @@ abstract class Admin {
 					'dependencies' => $dependencies,
 					'page_id' => $page_id
 				) );
-				wp_register_style( WPAUTOTERMS_SLUG . '_post_new_css', WPAUTOTERMS_PLUGIN_URL . 'css/post-new.css', false );
-				wp_enqueue_style( WPAUTOTERMS_SLUG . '_post_new_css' );
+				wp_register_style( WPAUTOTERMS_SLUG . '_post_new_css', WPAUTOTERMS_PLUGIN_URL . 'css/post-new.css',
+					WPAUTOTERMS_VERSION );
+				wp_enqueue_style( WPAUTOTERMS_SLUG . '_post_new_css', array(), WPAUTOTERMS_VERSION );
 			}
 
 		}
-		wp_register_style( WPAUTOTERMS_SLUG . '_admin_css', WPAUTOTERMS_PLUGIN_URL . 'css/admin.css', false );
-		wp_enqueue_style( WPAUTOTERMS_SLUG . '_admin_css' );
-		wp_enqueue_script( WPAUTOTERMS_SLUG . '_common', WPAUTOTERMS_PLUGIN_URL . 'js/common.js',
-			false, false, true );
+		wp_register_style( WPAUTOTERMS_SLUG . '_admin_css', WPAUTOTERMS_PLUGIN_URL . 'css/admin.css', WPAUTOTERMS_VERSION );
+		wp_enqueue_style( WPAUTOTERMS_SLUG . '_admin_css', array(), WPAUTOTERMS_VERSION );
+		wp_enqueue_script( WPAUTOTERMS_SLUG . '_common', WPAUTOTERMS_PLUGIN_URL . 'js/common.js', false, WPAUTOTERMS_VERSION, true );
 		$nonce = array();
 		/**
 		 * @var Action_Base $action
@@ -234,7 +232,7 @@ abstract class Admin {
 		$prefix = WPAUTOTERMS_SLUG . '_';
 		if ( strncmp( $page, $prefix, strlen( $prefix ) ) === 0 ) {
 			Countries::enqueue_scripts();
-			wp_enqueue_script( WPAUTOTERMS_SLUG . '_admin', WPAUTOTERMS_PLUGIN_URL . 'js/kits.js', false, false, true );
+			wp_enqueue_script( WPAUTOTERMS_SLUG . '_admin', WPAUTOTERMS_PLUGIN_URL . 'js/kits.js', false, WPAUTOTERMS_VERSION, true );
 		}
 	}
 }

@@ -76,8 +76,7 @@ class Links_Box extends Box {
 	public function enqueue_scripts() {
 		parent::enqueue_scripts();
 		wp_enqueue_script( 'jquery-ui-sortable' );
-		wp_enqueue_script( WPAUTOTERMS_SLUG . '_links_box_page', WPAUTOTERMS_PLUGIN_URL . 'js/links-box-page.js',
-			false, false, true );
+		wp_enqueue_script( WPAUTOTERMS_SLUG . '_links_box_page', WPAUTOTERMS_PLUGIN_URL . 'js/links-box-page.js', false, WPAUTOTERMS_VERSION, true );
 	}
 
 	protected function _page_args( \wpautoterms\admin\page\Base $page ) {
