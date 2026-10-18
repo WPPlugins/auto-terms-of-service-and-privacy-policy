@@ -15,6 +15,6 @@ class Text_Option extends Option {
 	}
 
 	public function sanitize( $input ) {
-		return trim( strval( $input ) );
+		return is_scalar( $input ) ? trim( strval( $input ) ) : '';
 	}
 }

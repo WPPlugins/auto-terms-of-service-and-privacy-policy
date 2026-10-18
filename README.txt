@@ -1,54 +1,55 @@
-=== WP AutoTerms: GDPR Privacy Policy, Cookie Consent Banner, Terms & Conditions ===
-Contributors: wpautoterms
-Tags: gdpr, privacy policy, terms and conditions, cookie consent, terms of service, disclosure, disclaimer, affiliates, legal
-Requires at least: 4.2
-Tested up to: 5.3
-Requires PHP: 5.3
-Stable tag: 2.2.9
+=== TermsFeed AutoTerms: Privacy Policy Generator, Cookie Consent, GDPR, CCPA, Terms & Conditions, Disclaimers, Cookies Policy, EULA ===
+Contributors: termsfeed
+Tags: privacy policy, cookie, consent, gdpr, ccpa
+Requires at least: 5.0
+Tested up to: 7.1
+Requires PHP: 7.0
+Stable tag: 3.0.8
 License: GPL version 3 or any later version
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Install your GDPR Cookie Consent Banner. Create GDPR Privacy Policy, Terms & Conditions, Disclaimers. More Compliance Kits to help you get compliant with the law.
+All-in-One compliance solution from TermsFeed: Generator of Privacy Policy, T&Cs, Affiliate Disclaimers and Cookie Consent Notice Banner.
 
 == Description ==
 
-WP AutoTerms plugin helps you with a wide range of legal requirements your WordPress website might be required to keep up with, such as the GDPR law or the requirement to have a disclosure for affiliate links.
+TermsFeed AutoTerms helps you with a wide range of legal requirements your WordPress website might be required to keep up with, such as GDPR, CCPA (CPRA) or Amazon Associates requirements to have a disclosure for affiliate links.
 
-Previously, WP AutoTerms was called "Auto Terms of Service and Privacy Policy".
+Previously, TermsFeed AutoTerms was called "WP AutoTerms" and "Auto Terms of Service and Privacy Policy".
 
-= Create GDPR Privacy Policy and other legal agreements =
+= Generate Privacy Policy, Terms & Conditions and other legal agreements =
 
-WP AutoTerms helps you create three of the most important legal pages your WordPress website needs using a simple wizard, such as a Privacy Policy, a Terms & Conditions agreement or a Cookies Policy.
+TermsFeed AutoTerms helps you create the most important legal pages your WordPress website needs using a simple questionnaire, such as:
 
-You can also create your own legal pages and manage them through WP AutoTerms.
+- Privacy Policy
+- Terms & Conditions
+- Cookies Policy
+- Return Policy
+- Disclaimer
+- EULA
+
+You can also create your own legal pages and manage them through the TermsFeed AutoTerms plugin.
 
 = Compliance Kits =
 
-"Compliance Kits" can help you with certain legal compliance requirements:
+"Compliance Kits" help you with certain legal compliance requirements:
+
+* Cookie Consent. Manage vendors scripts you use (i.e. Google Analytics) and get user consent before scripts are loaded. Use this Kit and show a notice banner to visitors and get consent from users with "I Agree" and "I Decline" buttons.
+
+* Cookie Notice. Inform users whenever cookies are used on your website. Use this Kit and display a simple announcement cookie notice banner.
 
 * Links to Legal Pages. Your legal pages must be visible and accessible to all users. Use this Kit and automatically insert the links to your legal pages in the footer section of your website.
 
-* Update Notices of Legal Pages. It is a best practice to inform users when you have updated your legal pages. After a legal page update, use this Kit to show an announcement bar for a limited time to inform your users.
+* Update Notices of Legal Pages. It's a best practice to inform users of your legal pages content updates. Use this Kit and show an announcement bar for a limited time to inform your users whenever you've updated your legal pages.
 
-= Premium Features =
-
-The following features are available under WP AutoTerms Premium:
-
-* GDPR Privacy Policy. Create a Privacy Policy with GDPR wording.
-
-* Cookies Notice. Among other things, the EU Cookies Directive law requires you to inform users that you use cookies through your website. Use this Kit to show an announcement bar to comply with some of the EU Cookies Directive requirements.
-
- Currently, the Cookies Notice kit IS NOT a solution to load third party JS scripts. You can only use the kit to show a notice message to users.
-
-* Endorsements. You need to disclose if you have affiliate links on your website. Use this Kit to include a disclaimer at the end of your posts with affiliate links.
+* Endorsements. You need to disclose if you have affiliate links on your website. Use this Kit and include a disclaimer at the start/end of any posts with affiliate links.
 
 = DISCLAIMER =
 
-WP AutoTerms is provided with the purpose of helping you with compliance. While we do our best to provide you useful information to use as a starting point, nothing can substitute professional legal advice in drafting your legal agreements and/or assisting you with compliance. We cannot guarantee any conformity with the law, which only a lawyer can do. We are not attorneys. We are not liable for any content, code, or other errors or omissions or inaccuracies. This plugin provides no warranties or guarantees. Nothing in this plugin, therefore, shall be considered legal advice and no attorney-client relationship is established. Please note that in some cases, depending on your legislation, further actions may be required to make your WordPress website compliant with the law.
+TermsFeed AutoTerms plugin is provided with the purpose of helping you with various legal compliance requirements. While we do our best to provide you useful information to use as a starting point, nothing can substitute professional legal advice in drafting your legal agreements and/or assisting you with legal compliance. We cannot guarantee any conformity with the law, which only a lawyer can do. We are not attorneys. We are not liable for any content, code, or other errors or omissions or inaccuracies. This plugin provides no warranties or guarantees. Nothing in this plugin, therefore, shall be considered legal advice and no attorney-client relationship is established. Please note that in some cases, depending on your legislation, further actions may be required to make your WordPress website compliant with the law.
 
 == Suggestions ==
 
-We're just getting started. Have a chat with us and let us know what you'd like to see added.
+Have a chat with us and let us know what you'd like to see added.
 
 == Honorary Mention ==
 
@@ -56,60 +57,51 @@ Special thanks to this plugin's original author, Clifford Paulick of https://tou
 
 == Frequently Asked Questions ==
 
-= Is WP AutoTerms free? =
-Yes! The core features of WP AutoTerms are and always will be free.
+= Is TermsFeed AutoTerms free? =
+Yes! The core features of TermsFeed AutoTerms are free.
 
-A premium license is available to purchase as a one-time fee if you'd like to upgrade WP AutoTerms toinclude more features:
+= What legal agreements can I create with TermsFeed AutoTerms? =
 
-- Create Privacy Policy with GDPR wording
-- Include a Cookies Notice banner
-- Inform users of your affiliate links usage
+You can create the following legal agreements with the TermsFeed AutoTerms:
 
-= What legal agreements can I create with WP AutoTerms? =
-
-You can create the following legal agreements with WP AutoTerms:
-
-- Terms & Conditions
 - Privacy Policy
+- Terms & Conditions
 - Cookies Policy
 
 You also have the option to create your own custom legal page by selecting "Custom legal page" from the "Add Legal Page" menu.
 
 = How can I insert the links to my generated Terms & Conditions and Privacy Policy? =
 
-With WP AutoTerms, you can automatically insert the links to your legal pages by enabling the "Links to Legal Pages" Kit.
+With TermsFeed AutoTerms plugin, you can automatically insert the links to your legal pages by enabling the "Links to Legal Pages" Kit.
 
-You have the option to customize the links section to match your WordPress website theme: font, font color, text alignment and so on.
+You have the option to customize the links section to match your WordPress theme: font, font color, text alignment and so on.
 
 = How can I inform my users that I have updated my legal pages? =
 
-The "Update Notices of Legal Pages" Kit from allows you to automatically inform users after you have updated your legal pages.
+The "Update Notices of Legal Pages" Kit from allows you to automatically inform users if you have updated your legal pages.
 
-Simply enable the "Update Notices of Legal Pages" Kit and whenever you will update your legal pages, WP AutoTerms will show an announcement bar through your website for a limited time.
+Enable the "Update Notices of Legal Pages" Kit and, whenever you will update your legal pages, TermsFeed AutoTerms plugin will show an announcement bar on your website for a limited time.
 
 = How can I inform users that my website uses cookies? =
 
-One of the requirements of the EU Cookies Directive is to inform users about the use of cookies through your website.
-
-The "Cookies Notice" Kit (available only under a WP AutoTerms Premium license) helps you show an announcement bar through your WordPress website that can be used to comply with the EU Cookies Directive.
-
-Currently, the Cookies Notice kit IS NOT a solution to load your third party JS scripts. You can only use the kit to show a notice message to users. 
+One of the requirements of the EU Cookies Directive is to inform users about the use of cookies through your website. You can enable the Cookie Consent kit (provides management of vendor scripts) or the Cookie Notice (a simple notice banner).
 
 = How can I add a disclaimer at the end of my post when I have affiliate links? =
 
-You can use the "Endorsements" Kit (available only under a WP AutoTerms Premium license) to automatically add a custom disclaimer at the end of every post or on certain posts; for example, if the post has the tag "disclaimer".
+You can use the "Endorsements" Kit to automatically add a custom disclaimer at the end of every post or on certain posts; for example, if the post has the tag "disclaimer".
 
 You can use this disclaimer to inform users that your post and/or your website has affiliate links and disclose more information about your affiliate relationships with third parties.
 
 == Screenshots ==
 
-1. Create a Privacy Policy
-2. Enable Compliance Kits
-3. Add a Disclaimer if you use affiliate links
+1. Generate legal pages such as Privacy Policy
+2. Add Cookie Consent with vendor scripts management
+3. Enable Compliance Kits
 4. Manage all your legal pages
+5. Add a Disclaimer if you use affiliate links
 
 == Installation ==
-Installing the plugin is easy. Just follow these steps:
+Installing the TermsFeed AutoTerms plugin is easy. Just follow these steps:
 
 1. From the administration part of your site, navigate to Plugins -> Add New.
 2. Select the "Upload Plugin" button and hit "Choose File."
@@ -118,6 +110,150 @@ Installing the plugin is easy. Just follow these steps:
 5. When the upload is finished, activate the plugin via the prompt. A message will show confirming a successful activation.
 
 == Changelog ==
+
+= Version 3.0.8 =
+* Oct 18, 2026
+* Change: Cookie Consent defaults to express consent (I Agree & I Decline) on new installs; existing settings are kept
+* Change: Closing the Cookie Notice or an Update Notice is remembered for 7 days, per site on multisite
+* Fix: Cookie Consent: Configuration Parameters and Customization stay in sync, invalid settings are rejected with an error, and tracking scripts no longer load before consent
+* Fix: Cookie Consent: callbacks, vendor scripts and Additional CSS are output as written, and the preview uses the saved settings
+* Fix: Cookie Consent, Cookie Notice and Update Notices work with combined, deferred or delayed jQuery (e.g. WP Rocket) and with page caching
+* Fix: Update Notices sometimes showed wrong pages, dates and links, and announced new pages
+* Fix: Legal page wizard now uses the website, company, country and state answers correctly; generated pages no longer repeat their title or break headings
+* Fix: Shortcodes, the Legal Pages widget, Endorsements, multisite permissions, uninstall cleanup, admin texts and several PHP 8 errors
+* Tweak: Cookie Notice and Update Notices share one script handle, wpautoterms_js_notices; update optimization plugin exclusions that used the old handles
+* Security: Settings that can contain code or HTML require the "unfiltered_html" capability or are filtered, and admin and frontend output is escaped
+
+= Version 3.0.7 =
+* Sep 27, 2026
+* Update: Tested up to WordPress 7.1
+
+= Version 3.0.6 =
+* Sep 27, 2026
+* Fix: Update Notices bar never displayed
+* Fix: Vendor scripts kept only the text of the first script; every script is now kept with its src and other attributes
+* Fix: Vendor script code was altered on output (`&&`, HTML entities, accented letters, end tags inside strings); it is now printed unchanged
+* Fix: "Links color" had no effect on Cookie Notice, Update Notices and Endorsements
+* Fix: Update Notices "Font" was saved under the wrong option name; existing values are migrated
+* Fix: Legal Pages widget "Sort by" did not save
+* Fix: Default Cookie Consent callbacks threw an error on sites without gtag(); unchanged 3.0.5 defaults are migrated
+* Fix: Privacy Policy on analytics option
+* Fix: Estonian was reset to English when saved on the Configuration Parameters tab
+* Fix: Fix plugin version read through WP_Filesystem
+* Fix: Uninstall option removes transients and the 1.x options and cleans every site of a multisite network; define WPAUTOTERMS_UNINSTALL_DELETE_PAGES to delete legal pages too
+* Update: Minimum requirements set to WordPress 5.0 and PHP 7.0, which the code already needed
+
+= Version 3.0.5 =
+* Jan 28, 2026
+* Fix: Fix Cookie Consent Compliance Kit using empty values for vendor script
+* Fix: Fix missing wp() JS function from base.js, fallback to jQuery
+
+= Version 3.0.4 =
+* Sep 12, 2025
+* Fix: Various fixes for agreements
+
+= Version 3.0.3 =
+* Jun 5, 2025
+* Fix: Fixed "Cookie Notice" incorrect HTML output
+
+
+= Version 3.0.2 =
+* Jun 5, 2025
+* Fix: Fixed "Update cookies preferences" link appearing even if the Cookie Consent Kit is disabled
+
+= Version 3.0.1 =
+* May 31, 2025
+* Fix: Endorsements Compliance Kit incorrect HTML output
+
+= Version 3.0.0 =
+* May 24, 2025
+* New identity as part of TermsFeed with more features added: Cookie Consent, Legal Policies added for free. More coming soon!
+* Feature: No license required anymore, all features are free
+* Feature: "Cookie Consent" Compliance Kit with Vendor Scripts management
+* Update: Tested with latest WordPress version (6.6.1)
+* Update: Updated Help + Contact form with clear instructions for faster troubleshooting
+* Fix: Function _load_textdomain_just_in_time was called incorrectly
+* Fix: PHP 8.1 debug notice when at the Advanced Settings tab
+* Fix: Authors Widget not shown for Legal Pages
+* Fix: Cookie Notice Close button issue
+* Fix: Errors and warnings based on Plugin Check (PCP) report
+
+= Version 2.5.1 =
+* Apr 2, 2024
+* Updated: Testing with recent WP versions
+
+= Version 2.5.0 =
+* Nov 18, 2022
+* Updated: Testing with recent WP versions
+
+= Version 2.4.9 =
+* Dec 9, 2021
+* Fix: Fixed SSL issue
+
+= Version 2.4.8 =
+* Aug 26, 2021
+* Fix: Fixed localization issue for the Cookie Notice compliance kit
+
+= Version 2.4.7 =
+* Aug 13, 2021
+* Updated: Tested with WordPress 5.8
+
+= Version 2.4.6 =
+* Aug 12, 2021
+* Fix: Improved integration with SiteGround Optimizer (SG Optimizer plugin)
+* Fix: WPML fix for showing legal pages in the footer as suggested by WPML
+* Fix: Added missing IN territory
+
+= Version 2.4.5 =
+* May 3, 2021
+* Fix: Fixed T&C legal page issue
+* Fix: Added missing Brussels-Capital Region
+
+= Version 2.4.4 =
+* Dec 19, 2020
+* Fix: Added missing state
+* Improvement: Updated Help section
+* Tested up to: 5.6
+
+= Version 2.4.3 =
+* Oct 23, 2020
+* Fix: Fix older PHP version error: Constants may only evaluate to scalar values
+
+= Version 2.4.2 =
+* Oct 1, 2020
+* Fix: Fix older PHP version error: Constants may only evaluate to scalar values
+* Fix: Fix header already sent error on Update Notice kit
+
+= Version 2.4.2 =
+* Oct 1, 2020
+* Fix: Fix jQuery issues that prevented Add a New Legal Page wizards from being displayed
+* Fix: Remove alert('error') from showing when a caching plugin & Compliance Kit are enabled
+
+= Version 2.4.1 =
+* Jun 3, 2020
+* Fix: Fix for Add a New Legal Page missing wizards
+
+= Version 2.4.0 =
+* Apr 26, 2020
+* New logo & identity
+* Feature: Upgraded our Privacy Policy wizard to include CCPA provisions (it's now called Professional Privacy Policy)
+* Feature: Allow the transfer of a License key to another website (self-service)
+* Feature: Upgrade License key to allow more websites (self-service)
+* Fix: Fixed 404 Not Found error when visiting a generated Legal Page
+* Update: Tested up to WordPress 5.4
+
+= Version 2.3.2 =
+* Jan 27, 2020
+* Fix: Disable plugin if page is AMP endpoint (AMP does not allow JS scripts)
+* Fix: Chrome prevents "Create" button from working due to validation (hidden field)
+
+= Version 2.3.1 =
+* Dec 9, 2019
+* Fix: Removed the Category template query due to WP Query limitation
+
+= Version 2.3.0 =
+* Nov 27, 2019
+* Fix: Fixed the E_ERROR type error
 
 = Version 2.2.9 =
 * Nov 25, 2019
@@ -137,7 +273,7 @@ Installing the plugin is easy. Just follow these steps:
 * Feature: Allow for the Legal Page slug to be editable from the Edit page directly
 * Feature: Drag-to-order links for the Links to Legal Pages kit
 * Fix: Update to Legal Pages notice incorrectly sets the cookie as `undefined`
-* Fix: Bugfix for Legal Pages Widget 
+* Fix: Bugfix for Legal Pages Widget
 * Fix: Added National Capital Region (Metro Manila) for Philippines
 
 = Version 2.2.6 =
@@ -223,7 +359,7 @@ Installing the plugin is easy. Just follow these steps:
 
 = Version 2.1.1 =
 * Aug 2, 2018
-* Require a minimum of PHP 5.3 
+* Require a minimum of PHP 5.3
 
 = Version 2.1.0 =
 * Aug 1, 2018
@@ -309,16 +445,20 @@ Installing the plugin is easy. Just follow these steps:
 * Added link back to the table of contents (to the top) for the [my_terms_of_service_and_privacy_policy] shortcode.
 * Privacy Policy edited in line with Automattic's --> September 18, 2013: Added that blog commenter email addresses are disclosed to administrators of the blog where the comment was left.
 
-= Version: 1.3.2012.12.29 =
+= Version: 1.3.20 =
+* 12.12.29
 * Fixed 2 more hard-coded references to "WordPress" within that same paragraph. That should be all of them now.
 
-= Version: 1.2.2012.12.29 =
+= Version: 1.2.20 =
+* 12.12.29
 * Fixed a <a href="http://wordpress.org/support/topic/update-required?replies=1#post-3439913" target="_blank">hard-coded reference to "WordPress"</a>, reported by kc22033. Thanks!
 * Checked WordPress' Terms of Service and Privacy Policy for updates, and there weren't any changes since this plugin's creation.
 
-= Version: 1.1.2012.12.28 =
+= Version: 1.1.20 =
+* 12.12.28
 * Changed shortcodes to return instead of echo, to fix the shortcode display issue. Thanks to <a href="http://profiles.wordpress.org/birgire" target="_blank">birgire</a>.
 * Fixed link anchor text to use the name specified in the settings, to fix the issue of displaying hard coded "Terms of Use" and "Privacy Policy" anchor text in the table of contents for the [my_terms_of_service_and_privacy_policy] shortcode.
 
-= Version: 1.0.2012.09.12 =
+= Version: 1.0.20 =
+* 12.09.12
 * Initial release.

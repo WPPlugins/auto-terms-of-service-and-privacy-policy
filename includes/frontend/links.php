@@ -35,7 +35,8 @@ class Links {
 			$args = array(
 				'post_type' => $wp_type,
 				'post_status' => 'publish',
-				'numberposts' => - 1
+				'numberposts' => - 1,
+				'suppress_filters' => false
 			);
 
 			$posts = get_posts( $args );
@@ -97,8 +98,8 @@ class Links {
 		) );
 		$text = $d->text();
 		$custom = get_option( $option_prefix . '_custom_css' );
-		if ( ! empty( $custom ) ) {
-			$text .= "\n" . strip_tags( $custom );
+		if ( !empty( $custom ) && is_string( $custom ) ) {
+			$text .= "\n" . Styles::custom_css( $custom );
 		}
 		echo Document::style( $text ) . "\n";
 	}

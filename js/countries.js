@@ -1,6 +1,11 @@
-jQuery(document).ready(function () {
+wpAutoTermsDomReady(function () {
     wpautotermsCountry.initCountrySelector = function () {
         var COUNTRIES = jQuery("[data-type='country-selector']");
+        // Initialize only once: a second init would bind a second change handler with its own saved state.
+        if (COUNTRIES.length < 1 || COUNTRIES.data("wpautoterms-country-init")) {
+            return;
+        }
+        COUNTRIES.data("wpautoterms-country-init", true);
         var LOCALES = [wpautotermsCountry.locale.split("_")[0]];
         var savedOptions = {};
         var selectedCountry = wpautotermsCountry.country;
@@ -42,31 +47,38 @@ jQuery(document).ready(function () {
                 stateRow.hide();
                 STATE_INPUT.html("");
                 STATE_INPUT.val("");
-                STATE_INPUT.removeAttr("required");
+                // STATE_INPUT.removeAttr("required");
                 return;
             }
             stateRow.show();
-            STATE_INPUT.attr("required", "required");
+            // STATE_INPUT.attr("required", "required");
             var options = states.map(function (x) {
-                return '<option value="' + x + '">' + wpautotermsStates.translations[x] + '</option>';
+                return '<option value="' + x + '">' + (wpautotermsStates.translations[x] || x) + '</option>';
             });
             selectedCountry = COUNTRIES.val();
             STATE_INPUT.html(options.join("\n"));
             sortSelect(STATE_INPUT, LOCALES);
-            if (Object.keys(savedOptions).indexOf(selectedCountry) >= 0) {
-                STATE_INPUT.val(savedOptions[selectedCountry]);
+            // Use the saved state only if it is one of this country's states (it may be empty or stale),
+            // otherwise the select would show a blank value and post nothing.
+            var savedState = savedOptions.hasOwnProperty(selectedCountry) ? savedOptions[selectedCountry] : null;
+            if (savedState && states.indexOf(savedState) >= 0) {
+                STATE_INPUT.val(savedState);
             } else {
                 STATE_INPUT.val(STATE_INPUT.find("option:first").val());
             }
         }
 
         var options = Object.keys(wpautotermsStates.states).map(function (x) {
-            return '<option value="' + x + '">' + wpautotermsStates.translations[x] + '</option>';
+            return '<option value="' + x + '">' + (wpautotermsStates.translations[x] || x) + '</option>';
         });
         COUNTRIES.html(options.join("\n"));
-        COUNTRIES.val(selectedCountry);
-
         sortSelect(COUNTRIES, LOCALES);
+        if (!wpautotermsStates.states.hasOwnProperty(selectedCountry) && COUNTRIES.data("allow-empty")) {
+            // No country set: a select with no choice posts nothing, which would store the first country.
+            COUNTRIES.prepend(jQuery("<option>").val("").text(wpautotermsCountry.selectCountry || "\u2014"));
+            selectedCountry = "";
+        }
+        COUNTRIES.val(selectedCountry);
         COUNTRIES.show();
         STATE_INPUT.show();
         COUNTRIES.change(updateStates).trigger("change");

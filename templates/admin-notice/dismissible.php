@@ -6,5 +6,5 @@
 	     'c' => $class,
 	     'id' => $id
      ) ) ) ?>">
-    <p><?php echo $message; ?></p>
+    <p><?php echo wp_kses_post( $message ); ?></p>
 </div>

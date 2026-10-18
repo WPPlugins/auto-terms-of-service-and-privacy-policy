@@ -5,5 +5,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 include __DIR__ . DIRECTORY_SEPARATOR . 'select-option.php';
-echo '<p class="wpautoterms-shortcode-option ' . $classes . '">' . __( 'Short code:', WPAUTOTERMS_SLUG ) .
-     ' [wpautoterms ' . esc_html( substr( $name, strlen( WPAUTOTERMS_OPTION_PREFIX ) ) ) . ']</p>';
+// NOTE: not $classes, the select may be hidden until its script fills it (wpautoterms-hidden), the hint is not.
+echo '<p class="wpautoterms-shortcode-option"><small>' . __( 'Shortcode:', WPAUTOTERMS_SLUG ) . '' .
+     ' [wpautoterms ' . esc_html( substr( $name, strlen( WPAUTOTERMS_OPTION_PREFIX ) ) ) . ']</small></p>';

@@ -7,10 +7,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     <div class="wpautoterms-w-3">
         <textarea name="<?php echo $name; ?>" class="<?php echo $classes; ?>" id="<?php echo $name; ?>"<?php
         echo empty( $attrs ) ? '' : ' ' . $attrs;
-        ?>><?php echo esc_html( $value ); ?></textarea><?php
+        ?>><?php echo esc_textarea( (string) $value ); ?></textarea><?php
             include __DIR__ . DIRECTORY_SEPARATOR . 'option-suffix.php';
             ?>
-
+        <?php if ( ! empty( $container_classes ) || ! empty( $class_hints ) ) { ?>
         <div class="wpautoterms-custom-css-available-selectors">
             <p class="wpautoterms-title"><strong><?php _e( 'Available CSS selectors:', WPAUTOTERMS_SLUG ); ?></strong></p>
             <ul class="wpautoterms-list">
@@ -45,5 +45,6 @@ if ( ! defined( 'ABSPATH' ) ) {
             ?>
             </ul>
         </div>
+        <?php } ?>
     </div>
 </div>

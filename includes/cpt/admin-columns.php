@@ -39,9 +39,9 @@ abstract class Admin_Columns {
 	}
 
 	static function sortable_columns( $columns ) {
-		$columns[ static::COL_STATUS ] = static::COL_STATUS;
-		$columns[ static::COL_LAST_DATE ] = static::COL_LAST_DATE;
-		$columns[ static::COL_SHORTCODE ] = static::COL_SHORTCODE;
+		// NOTE: values are WP_Query orderby keys; status has no core orderby and is not sortable.
+		$columns[ static::COL_LAST_DATE ] = 'modified';
+		$columns[ static::COL_SHORTCODE ] = 'name';
 
 		return $columns;
 	}
@@ -59,7 +59,9 @@ abstract class Admin_Columns {
 				break;
 			case static::COL_SHORTCODE:
 				if ( $post->post_status == 'publish' ) {
-					echo esc_html( '[' . WPAUTOTERMS_SLUG . ' page="' . $post->post_name . '"]' );
+					// NOTE: a child page gets its path, the slug alone may be shared with a page of another parent.
+					$slug = $post->post_parent ? get_page_uri( $post ) : $post->post_name;
+					echo esc_html( '[' . WPAUTOTERMS_SLUG . ' page="' . $slug . '"]' );
 				} else {
 					echo '<abbr title="' .
 					     __( 'Publish page to get shortcode.', WPAUTOTERMS_SLUG ) . '">' .

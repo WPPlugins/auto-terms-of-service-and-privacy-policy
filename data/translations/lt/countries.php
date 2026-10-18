@@ -3,6 +3,7 @@
 
 function wpautoterms_country_translations_lt () {
 	return json_decode('{
+  "BE-BRU": "Brussels-Capital Region", 
   "AD": "Andora", 
   "AE": "Jungtiniai Arabų Emyratai", 
   "AF": "Afganistanas", 
@@ -655,6 +656,13 @@ function wpautoterms_country_translations_lt () {
   "IN-UP": "Utar Pradešas", 
   "IN-UT": "Uttarakhand", 
   "IN-WB": "West Bengal", 
+  "IN-AN": "Andaman and Nicobar Islands", 
+  "IN-CH": "Chandigarh", 
+  "IN-DD": "Dadra and Nagar Haveli and Daman and Diu", 
+  "IN-LA": "Ladakh", 
+  "IN-LD": "Lakshadweep", 
+  "IN-DL": "National Capital Territory of Delhi", 
+  "IN-PY": "Puducherry", 
   "IO": "Indijos Vandenyno Britų sritis", 
   "IQ": "Irakas", 
   "IR": "Irano Islamo Respublika", 
@@ -1576,6 +1584,7 @@ function wpautoterms_country_translations_lt () {
   "US-CO": "Koloradas", 
   "US-CT": "Konektikutas", 
   "US-DE": "Delaveras", 
+  "US-DC": "District of Columbia", 
   "US-FL": "Florida", 
   "US-GA": "Džordžija", 
   "US-HI": "Havajai", 

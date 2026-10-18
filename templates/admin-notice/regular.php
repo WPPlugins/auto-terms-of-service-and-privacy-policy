@@ -1,1 +1,1 @@
-<div class="<?php echo esc_attr( $class ); ?>"><p><?php echo $message; ?></p></div>
+<div class="<?php echo esc_attr( $class ); ?>"><p><?php echo wp_kses_post( $message ); ?></p></div>

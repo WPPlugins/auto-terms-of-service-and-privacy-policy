@@ -26,7 +26,7 @@ $hide_attr = ' style="display:none"';
 					$id_esc = esc_attr( $post->ID );
 					?>
                     <li class="active" data-id="<?php echo $id_esc; ?>" data-control="line">
-						<?php _e( $post->post_title, WPAUTOTERMS_SLUG ); ?>
+						<?php echo esc_html( $post->post_title ); ?>
                     </li>
 					<?php
 				}

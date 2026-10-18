@@ -44,7 +44,10 @@ class Links_Box extends Box {
 	}
 
 	public function _sanitize_sorting( $input ) {
-		$input = explode( ',', $input );
+		if ( ! is_scalar( $input ) ) {
+			return '';
+		}
+		$input = explode( ',', strval( $input ) );
 		$input = array_map( 'trim', $input );
 		$input = array_filter( $input, 'is_numeric' );
 
@@ -65,6 +68,13 @@ class Links_Box extends Box {
 		);
 	}
 
+	/**
+	 * The links bar is printed in the footer, not in the notice containers, so their ids select nothing.
+	 */
+	protected static function _container_classes() {
+		return array();
+	}
+
 	protected function _class_hints() {
 		return array(
 			__( 'Links bar class:', WPAUTOTERMS_SLUG ) => '.' . Links::FOOTER_CLASS,
@@ -76,7 +86,8 @@ class Links_Box extends Box {
 	public function enqueue_scripts() {
 		parent::enqueue_scripts();
 		wp_enqueue_script( 'jquery-ui-sortable' );
-		wp_enqueue_script( WPAUTOTERMS_SLUG . '_links_box_page', WPAUTOTERMS_PLUGIN_URL . 'js/links-box-page.js', false, WPAUTOTERMS_VERSION, true );
+		wp_enqueue_script( WPAUTOTERMS_SLUG . '_links_box_page', WPAUTOTERMS_PLUGIN_URL . 'js/links-box-page.js',
+			array( WPAUTOTERMS_JS_BASE ), WPAUTOTERMS_VERSION, true );
 	}
 
 	protected function _page_args( \wpautoterms\admin\page\Base $page ) {

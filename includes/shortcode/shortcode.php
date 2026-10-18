@@ -24,6 +24,9 @@ class Shortcode implements I_Shortcode_Handler {
 	}
 
 	public static function expand_keys( $a ) {
+		if ( ! is_array( $a ) ) {
+			return array();
+		}
 		$keys = array_keys( $a );
 		$ret = array();
 		foreach ( $keys as $k ) {

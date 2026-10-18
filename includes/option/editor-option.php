@@ -15,7 +15,13 @@ class Editor_Option extends Option {
 	}
 
 	function sanitize( $input ) {
-		return trim( strval( $input ) );
+		$input = is_scalar( $input ) ? trim( strval( $input ) ) : '';
+		// NOTE: the message is printed as HTML on the frontend.
+		if ( ! current_user_can( 'unfiltered_html' ) ) {
+			$input = trim( wp_kses_post( $input ) );
+		}
+
+		return $input;
 	}
 
 	function render() {

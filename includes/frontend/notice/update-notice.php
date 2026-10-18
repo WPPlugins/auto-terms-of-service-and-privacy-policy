@@ -26,10 +26,14 @@ class Update_Notice extends Base_Notice {
 		return $a;
 	}
 
+	public static function cookie_name() {
+		return WPAUTOTERMS_SLUG . '_cache_detector';
+	}
+
 	protected function _print_box() {
 		\wpautoterms\print_template( 'update-notice', array(
 			'class_escaped' => esc_attr( static::BLOCK_CLASS ),
-			'close' => $this->_close_message,
+			'close'         => $this->_get_close_message(),
 		) );
 	}
 
@@ -41,9 +45,14 @@ class Update_Notice extends Base_Notice {
 		$ret['data'] = $posts->transform();
 		$ret['ajaxurl'] = admin_url( 'admin-ajax.php' );
 		$ret['action'] = WPAUTOTERMS_SLUG . static::ACTION_NAME;
-		$ret['cache_detector_cookie'] = WPAUTOTERMS_SLUG . '_cache_detector';
-		$ret['cache_detected'] = 1;
-		setcookie( $ret['cache_detector_cookie'], 0, 0, COOKIEPATH, COOKIE_DOMAIN );
+		// NOTE: no Set-Cookie header here, page caches do not store responses that set cookies.
+		// JS writes a random token to the cache detector cookie on every page load; the token this request carried is
+		// echoed back, a page served from a cache has the token of another request.
+		$ret['cache_detector_cookie'] = static::cookie_name();
+		$ret['cache_detector_path'] = COOKIEPATH;
+		$ret['cache_detector_domain'] = COOKIE_DOMAIN ? COOKIE_DOMAIN : '';
+		$ret['cache_detector_value'] = isset( $_COOKIE[ static::cookie_name() ] ) && is_string( $_COOKIE[ static::cookie_name() ] ) ?
+			sanitize_key( wp_unslash( $_COOKIE[ static::cookie_name() ] ) ) : '';
 
 		return $ret;
 	}

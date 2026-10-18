@@ -3,6 +3,13 @@
 
 function wpautoterms_country_translations_pl () {
 	return json_decode('{
+  "IN-AN": "Andaman and Nicobar Islands", 
+  "IN-CH": "Chandigarh", 
+  "IN-DD": "Dadra and Nagar Haveli and Daman and Diu", 
+  "IN-DL": "National Capital Territory of Delhi", 
+  "IN-LA": "Ladakh", 
+  "IN-LD": "Lakshadweep", 
+  "IN-PY": "Puducherry", 
   "AD": "Andora", 
   "AE": "Zjednoczone Emiraty Arabskie", 
   "AF": "Afganistan", 
@@ -136,6 +143,7 @@ function wpautoterms_country_translations_pl () {
   "BE-WLG": "Liège", 
   "BE-WLX": "Luksemburg", 
   "BE-WNA": "Namur", 
+  "BE-BRU": "Brussels-Capital Region",
   "BF": "Burkina Faso", 
   "BF-BAL": "Balé", 
   "BF-BAM": "Bam", 
@@ -1576,6 +1584,7 @@ function wpautoterms_country_translations_pl () {
   "US-CO": "Kolorado", 
   "US-CT": "Connecticut", 
   "US-DE": "Delaware", 
+  "US-DC": "District of Columbia", 
   "US-FL": "Floryda", 
   "US-GA": "Georgia", 
   "US-HI": "Hawaje", 

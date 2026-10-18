@@ -1,8 +1,8 @@
-jQuery(document).ready(function ($) {
+wpAutoTermsDomReady(function ($) {
 // Copy of wp-admin/js/common.js makeNoticesDismissible()
     $("[data-wpautoterms-dismissible]").each(function () {
         var $el = $(this);
-        var btnText = $el.data('wpautoterms-dismissible') || commonL10n.dismiss || '';
+        var btnText = $el.data('wpautoterms-dismissible') || (typeof commonL10n !== 'undefined' && commonL10n.dismiss) || '';
         var $button = $('<button type="button" class="wpautoterms-dismiss-button">' +
             '<span class="wpautoterms-dismiss-icon">' + btnText + '</span>' +
             '</button>');

@@ -79,7 +79,7 @@
                 any <?php echo $atospp_name; ?> policy or is in any way harmful or objectionable, or (ii) terminate or
                 deny access to and use of the Website to any individual or entity for any reason,
                 in <?php echo $atospp_namepossessive; ?> sole discretion. <?php echo $atospp_name; ?> will have no
-                obligation to provide a refund of any amounts previously paid.</li>
+                obligation to provide a refund of any amounts previously paid.</p></li>
         <li><strong>Payment and Renewal.</strong>
             <ul>
                 <li><strong>General Terms.</strong><br>

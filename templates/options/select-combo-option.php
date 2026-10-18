@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <p><input class="wpautoterms-hidden" type="text" name="custom_<?php echo $name; ?>" value="<?php if ( ! $found ) {
 			echo esc_attr($value);
 		} ?>" placeholder="<?php _e( 'Enter a custom value', WPAUTOTERMS_SLUG ); ?>" <?php echo $attrs; ?>/>
-        <span class="wpautoterms-hidden" data-name="<?php echo $name; ?> " data-type="notice"></span></p><?php
+        <span class="wpautoterms-hidden" data-name="<?php echo $name; ?>" data-type="notice"></span></p><?php
 	if ( ! empty( $tooltip ) ) {
 		echo '<p class="wpautoterms-option-tooltip"><small>' . esc_html($tooltip) . '</small></p>';
 	}

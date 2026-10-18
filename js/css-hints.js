@@ -1,4 +1,4 @@
-jQuery(document).ready(function () {
+wpAutoTermsDomReady(function () {
     var targets = {};
 
     function onClick(e) {

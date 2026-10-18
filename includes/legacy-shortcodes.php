@@ -18,8 +18,18 @@ abstract class Legacy_Shortcodes {
 
 	protected static function _get_vars() {
 		$args = Legacy_Settings::all_options();
+		// NOTE: the templates print the values as they are, the options are plain text saved with trim() only.
 		foreach ( $args as $k => $v ) {
-			$args[ $k ] = get_option( WPAUTOTERMS_OPTION_PREFIX . $k );
+			$value = get_option( WPAUTOTERMS_OPTION_PREFIX . $k );
+			$value = is_scalar( $value ) ? (string) $value : '';
+			if ( $k === Legacy_Settings::WEBSITE_URL ) {
+				// Escaped with esc_url() in the template.
+				$args[ $k ] = $value;
+			} elseif ( $k === Legacy_Settings::DMCA_NOTICE_URL ) {
+				$args[ $k ] = esc_url( $value );
+			} else {
+				$args[ $k ] = esc_html( $value );
+			}
 		}
 
 		return $args;
@@ -45,7 +55,8 @@ abstract class Legacy_Shortcodes {
 
 	protected static function _coming_soon( $text ) {
 		$args = array( 'text' => $text );
-		if ( current_user_can( 'edit_plugins' ) ) {
+		// NOTE: the link is shown to the users who can open the Legacy settings page, which exists only with legacy settings.
+		if ( current_user_can( Menu::settings_capability() ) && get_option( WPAUTOTERMS_OPTION_PREFIX . Menu::LEGACY_OPTIONS, false ) ) {
 			$args['settings_url'] =
 				admin_url( 'edit.php?post_type=' . CPT::type() . '&page=' . WPAUTOTERMS_SLUG . '_' . Menu::PAGE_LEGACY_SETTINGS );
 

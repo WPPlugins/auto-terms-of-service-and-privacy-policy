@@ -14,10 +14,12 @@ class Color_Option extends Option {
 	}
 
 	function sanitize( $input ) {
-		if ( ! preg_match( '/(\#[\dabcdef]{1,6})/i', $input, $matches ) ) {
+		if ( ! is_string( $input ) ) {
 			return '';
 		}
+		// NOTE: #rgb or #rrggbb, as the color picker saves it.
+		$color = sanitize_hex_color( trim( $input ) );
 
-		return $matches[0];
+		return is_string( $color ) ? $color : '';
 	}
 }

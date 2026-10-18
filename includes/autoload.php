@@ -4,18 +4,19 @@ namespace wpautoterms;
 
 spl_autoload_register( function ( $class ) {
 	if ( substr_compare( $class, __NAMESPACE__ . '\\', 0, strlen( __NAMESPACE__ ) + 1 ) === 0 ) {
-		$class = substr( $class, strlen( __NAMESPACE__ ) + 1 );
-		$class = explode( '\\', str_replace( '_', '-', $class ) );
+		$class_data = substr( $class, strlen( __NAMESPACE__ ) + 1 );
+		$class_data = explode( '\\', str_replace( '_', '-', $class_data ) );
 		$path = __DIR__;
-		$c = count( $class );
+		$c = count( $class_data );
 		if ( $c > 1 ) {
-			$path .= DIRECTORY_SEPARATOR . str_replace( '_', '-', join( DIRECTORY_SEPARATOR, array_slice( $class, 0, - 1 ) ) );
+			$path .= DIRECTORY_SEPARATOR . str_replace( '_', '-', join( DIRECTORY_SEPARATOR, array_slice( $class_data, 0, - 1 ) ) );
 		}
-		$class_name = str_replace( '_', '-', strtolower( $class[ $c - 1 ] ) );
+		$class_name = str_replace( '_', '-', strtolower( $class_data[ $c - 1 ] ) );
 		$path .= DIRECTORY_SEPARATOR . $class_name . '.php';
-		$path = realpath( $path );
-		if ( $path !== false ) {
-			include_once $path;
+		$real_path = realpath( $path );
+		// NOTE: a missing class is left to other autoloaders, class_exists() then returns false instead of throwing.
+		if ( $real_path !== false ) {
+			include_once $real_path;
 		}
 	}
 } );

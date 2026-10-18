@@ -24,14 +24,6 @@ class Option extends Sub_Shortcode {
 		parent::__construct( $name );
 	}
 
-	protected function _get_name() {
-		if ( $this->_option_name === false ) {
-			return reset( $values );
-		}
-
-		return $this->_option_name;
-	}
-
 	public function handle( $values, $content ) {
 		$name = $this->name();
 

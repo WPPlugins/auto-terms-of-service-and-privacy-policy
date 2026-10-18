@@ -40,7 +40,7 @@ abstract class Section {
 	}
 
 	static protected function check_dependency() {
-		if ( isset( static::$_section_id[ static::$_section_id ] ) && static::$_section_id[ static::$_section_id ] ) {
+		if ( ! empty( static::$_dependencies[ static::$_section_id ] ) ) {
 			throw new \ErrorException( 'Dependency already defined for section: ' . static::$_section_id );
 		}
 	}

@@ -1,4 +1,4 @@
-jQuery(document).ready(function ($) {
+wpAutoTermsDomReady(function ($) {
     $(".wpautoterms-color-selector").wpColorPicker();
     $(".wpautoterms-options-select-combo select").each(function () {
         var t = jQuery(this);
@@ -36,9 +36,9 @@ jQuery(document).ready(function ($) {
         var depType = t.data("type");
         var depVal = t.data("value");
         var s = jQuery("#" + t.data("source"));
-        if (depVal === "show") {
+        if (depType === "show") {
             p.hide();
-            t.removeClass("wpautoterms-hidden");
+            t.show();
         }
         s.change(function () {
             var show = depType === "show";

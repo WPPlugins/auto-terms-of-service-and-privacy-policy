@@ -14,6 +14,7 @@ abstract class Countries {
 
 	protected static $_countries;
 	protected static $_translations = array();
+	protected static $_enqueued = false;
 
 	public static function select_locale( $template, $locale = null ) {
 		if ( $locale === null ) {
@@ -80,6 +81,9 @@ abstract class Countries {
 	}
 
 	public static function translate( $country_code, $locale = null ) {
+		if ( ! is_string( $country_code ) || $country_code === '' ) {
+			return '';
+		}
 		$t = static::translations( $locale );
 		if ( isset( $t[ $country_code ] ) ) {
 			return $t[ $country_code ];
@@ -89,22 +93,30 @@ abstract class Countries {
 	}
 
 	public static function enqueue_scripts() {
-		wp_enqueue_script( WPAUTOTERMS_SLUG . '_countries', WPAUTOTERMS_PLUGIN_URL . 'js/countries.js', array( 'underscore', 'wp-util' ), WPAUTOTERMS_VERSION, true );
+		// NOTE: several screens and every legal page call this, the localized data is printed once.
+		if ( static::$_enqueued ) {
+			return;
+		}
+		static::$_enqueued = true;
+		wp_enqueue_script( WPAUTOTERMS_SLUG . '_countries', WPAUTOTERMS_PLUGIN_URL . 'js/countries.js',
+			array( 'underscore', 'wp-util', WPAUTOTERMS_JS_BASE ), WPAUTOTERMS_VERSION, true );
 		$ret = static::select_locale( static::LOCALE_PATH );
 		if ( $ret !== false ) {
 			$lang = $ret[1];
 			$locale = $ret[0];
 			$locale = WPAUTOTERMS_PLUGIN_URL . substr( $locale, strlen( WPAUTOTERMS_PLUGIN_DIR ) );
-			wp_enqueue_script( WPAUTOTERMS_SLUG . '_countries_locale', $locale, false, WPAUTOTERMS_VERSION, true );
+			wp_enqueue_script( WPAUTOTERMS_SLUG . '_countries_locale', $locale, array( WPAUTOTERMS_JS_BASE ), WPAUTOTERMS_VERSION, true );
 		} else {
 			$lang = static::DEFAULT_LOCALE;
 		}
-		wp_enqueue_script( WPAUTOTERMS_SLUG . '_states_js', WPAUTOTERMS_PLUGIN_URL . 'js/data/states.js', false, WPAUTOTERMS_VERSION, true );
+		wp_enqueue_script( WPAUTOTERMS_SLUG . '_states_js', WPAUTOTERMS_PLUGIN_URL . 'js/data/states.js',
+			array( WPAUTOTERMS_JS_BASE ), WPAUTOTERMS_VERSION, true );
 
 		wp_localize_script( WPAUTOTERMS_SLUG . '_countries', 'wpautotermsCountry', array(
 			'country' => Options::get_option( Options::COUNTRY ),
 			'state' => Options::get_option( Options::STATE ),
-			'locale' => $lang
+			'locale' => $lang,
+			'selectCountry' => __( '— Select a country —', WPAUTOTERMS_SLUG ),
 		) );
 	}
 

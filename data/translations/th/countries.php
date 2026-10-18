@@ -3,6 +3,14 @@
 
 function wpautoterms_country_translations_th () {
 	return json_decode('{
+  "BE-BRU": "Brussels-Capital Region", 
+  "IN-AN": "Andaman and Nicobar Islands", 
+  "IN-CH": "Chandigarh", 
+  "IN-DD": "Dadra and Nagar Haveli and Daman and Diu", 
+  "IN-DL": "National Capital Territory of Delhi", 
+  "IN-LA": "Ladakh", 
+  "IN-LD": "Lakshadweep", 
+  "IN-PY": "Puducherry", 
   "AD": "อันดอร์รา", 
   "AE": "สหรัฐอาหรับเอมิเรตส์", 
   "AF": "อัฟกานิสถาน", 
@@ -1576,6 +1584,7 @@ function wpautoterms_country_translations_th () {
   "US-CO": "โคโลราโด", 
   "US-CT": "คอนเนตทิคัต", 
   "US-DE": "เดลาแวร์", 
+  "US-DC": "District of Columbia", 
   "US-FL": "ฟลอริดา", 
   "US-GA": "จอร์เจีย", 
   "US-HI": "ฮาวาย", 

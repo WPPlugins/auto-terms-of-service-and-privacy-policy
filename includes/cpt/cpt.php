@@ -18,7 +18,6 @@ abstract class CPT {
 		add_filter( 'theme_' . static::type() . '_templates', array( __CLASS__, '_filter_templates' ), 10, 2 );
 		add_filter( 'map_meta_cap', array( __CLASS__, '_map_meta_cap' ), 10, 4 );
 		add_action( 'admin_menu', array( __CLASS__, '_remove_taxonomies' ) );
-		add_action( 'pre_get_posts', array( __CLASS__, '_extend_query_for_category' ) );
 	}
 
 	public static function edit_cap() {
@@ -71,7 +70,7 @@ abstract class CPT {
 			'not_found_in_trash' => __( 'No legal pages found in Trash', WPAUTOTERMS_SLUG ),
 			'parent' => __( 'Parent Legal Pages', WPAUTOTERMS_SLUG ),
 			'plugin_listing_table_title_cell_link' => __( 'Wpautoterms', WPAUTOTERMS_SLUG ),
-			'menu_name' => __( 'WP AutoTerms', WPAUTOTERMS_SLUG ),
+			'menu_name' => __( 'TermsFeed', WPAUTOTERMS_SLUG ),
 		);
 
 		$args = array(
@@ -159,7 +158,7 @@ abstract class CPT {
 		if ( isset( $args[0] ) ) {
 			$ok = false;
 			foreach ( $caps as $c ) {
-				if ( static::is_current_cap( $caps[0] ) ) {
+				if ( static::is_current_cap( $c ) ) {
 					$ok = true;
 					break;
 				}
@@ -170,7 +169,12 @@ abstract class CPT {
 		} elseif ( ! static::is_current_cap( $cap ) ) {
 			return $caps;
 		}
+		// NOTE: administrators don't get the primitive caps, the ones who manage the site options manage the legal
+		// pages too. On single sites this matches is_super_admin(), on multisite it includes the site administrators.
 		if ( is_super_admin( $user_id ) ) {
+			return array();
+		}
+		if ( ! in_array( 'do_not_allow', $caps, true ) && user_can( $user_id, 'manage_options' ) ) {
 			return array();
 		}
 
@@ -181,23 +185,6 @@ abstract class CPT {
 		foreach ( static::$_taxonomies as $t ) {
 			remove_submenu_page( 'edit.php?post_type=' . static::type(),
 				'edit-tags.php?taxonomy=' . $t . '&amp;post_type=' . static::type() );
-		}
-	}
-
-	public static function _extend_query_for_category( \WP_Query $query ) {
-		if ( ! $query->is_main_query() ) {
-			return;
-		}
-		if ( is_category() && $query->is_archive() ) {
-			if ( isset( $query->query_vars['post_type'] ) ) {
-				$pt = $query->query_vars['post_type'];
-			} else {
-				$pt = array(
-					'post'
-				);
-			}
-			$pt[] = static::type();
-			$query->set( 'post_type', $pt );
 		}
 	}
 }

@@ -2,6 +2,13 @@
 
 var wpautotermsStates = wpautotermsStates || {};
 wpautotermsStates.translations = {
+  "IN-AN": "Andaman and Nicobar Islands", 
+  "IN-CH": "Chandigarh", 
+  "IN-DD": "Dadra and Nagar Haveli and Daman and Diu", 
+  "IN-DL": "National Capital Territory of Delhi", 
+  "IN-LA": "Ladakh", 
+  "IN-LD": "Lakshadweep", 
+  "IN-PY": "Puducherry", 
   "AD": "Andorra", 
   "AE": "Emirati arabi uniti", 
   "AF": "Afghanistan", 
@@ -135,6 +142,7 @@ wpautotermsStates.translations = {
   "BE-WLG": "Liegi", 
   "BE-WLX": "Lussemburgo", 
   "BE-WNA": "Namur", 
+  "BE-BRU": "Brussels-Capital Region",
   "BF": "Burkina-Faso", 
   "BF-BAL": "Balé", 
   "BF-BAM": "Bam", 
@@ -1575,6 +1583,7 @@ wpautotermsStates.translations = {
   "US-CO": "Colorado", 
   "US-CT": "Connecticut", 
   "US-DE": "Delaware", 
+  "US-DC": "District of Columbia", 
   "US-FL": "Florida", 
   "US-GA": "Georgia", 
   "US-HI": "Hawaii", 

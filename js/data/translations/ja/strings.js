@@ -2,6 +2,15 @@
 
 var wpautotermsStates = wpautotermsStates || {};
 wpautotermsStates.translations = {
+  "BE-BRU": "Brussels-Capital Region", 
+  "IN-AN": "Andaman and Nicobar Islands", 
+  "IN-CH": "Chandigarh", 
+  "IN-DD": "Dadra and Nagar Haveli and Daman and Diu", 
+  "IN-DL": "National Capital Territory of Delhi", 
+  "IN-LA": "Ladakh", 
+  "IN-LD": "Lakshadweep", 
+  "IN-PY": "Puducherry", 
+  "US-DC": "District of Columbia", 
   "AD": "アンドラ", 
   "AE": "アラブ首長国連邦", 
   "AF": "アフガニスタン", 

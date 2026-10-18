@@ -1,18 +1,14 @@
-jQuery(document).ready(function ($) {
+wpAutoTermsDomReady(function ($) {
     var CREATE_SELECTOR = $("#legal-page-create-selector").show();
+    
+    $('#post').attr('novalidate', true);
 
     $("[data-type='dismiss-button']").click(function (e) {
-        var el = $(e.target);
-        var parent;
-        while (true) {
-            parent = el.parent();
-            if (parent === null || (typeof parent === "undefined")) {
-                console.error("wpautoterms-is-dismissible parent not found.");
-                return;
-            }
-            if (parent.hasClass("wpautoterms-is-dismissible")) {
-                break;
-            }
+        var el = $(e.currentTarget);
+        var parent = el.closest(".wpautoterms-is-dismissible");
+        if (!parent.length) {
+            console.error("wpautoterms-is-dismissible parent not found.");
+            return;
         }
         parent.hide();
         if ($("[data-type='permanent-dismiss'][data-name='" + el.data('name') + "']").prop('checked')) {
@@ -25,7 +21,8 @@ jQuery(document).ready(function ($) {
     });
 
     var PAGE_ID = wpautotermsPostNew.page_id;
-    if (PAGE_ID.length > 0) {
+    // NOTE: only legal pages with a wizard, "custom" and unknown pages use the regular editor and need its title.
+    if (PAGE_ID.length > 0 && Object.prototype.hasOwnProperty.call(wpautotermsPostNew.dependencies, PAGE_ID)) {
         var legalPageDep = wpautotermsPostNew.dependencies[PAGE_ID];
         var CONTAINER = $('#legal-page-container');
 
@@ -42,7 +39,6 @@ jQuery(document).ready(function ($) {
                         state = c.val();
                     }
                 }
-                console.log(state, args[1]);
                 var show = args[2] === "show";
                 if (state !== args[1]) {
                     show = !show;
@@ -57,15 +53,19 @@ jQuery(document).ready(function ($) {
         }
 
         function updateSectionRequirements(sectionId, visible) {
-            jQuery("#" + sectionId + " input[type=radio]").prop("required", visible);
+            // jQuery("#" + sectionId + " input[type=radio]").prop("required", visible);
         }
 
         var hidden = wpautotermsPostNew.hidden[PAGE_ID];
-        $(hidden.map(function (x) {
-            return "#" + x;
-        }).join(",")).hide();
+        if (hidden && hidden.length) {
+            $(hidden.map(function (x) {
+                return "#" + x;
+            }).join(",")).hide();
+        }
         CONTAINER.find("input[type=radio],input[type=checkbox]").click(updateDependencies);
-        CONTAINER.find("input[type=radio]:visible").prop("required", true);
+        
+        // CONTAINER.find("input[type=radio]:visible").prop("required", true);
+        
         CONTAINER.find("input[type='submit'],button[type='submit']").click(function (e) {
             CONTAINER.find("input[type=radio]").each(function () {
                 var t = $(this);
@@ -78,7 +78,10 @@ jQuery(document).ready(function ($) {
             });
             return true;
         });
-        wpautotermsCountry.initCountrySelector();
+        // countries.js already initializes the selector; initCountrySelector() is idempotent.
+        if (typeof wpautotermsCountry !== "undefined" && typeof wpautotermsCountry.initCountrySelector === "function") {
+            wpautotermsCountry.initCountrySelector();
+        }
         updateDependencies();
         $("input[name=post_title]:not([data-wpautoterms])").remove();
     }

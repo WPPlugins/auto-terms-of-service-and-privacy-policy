@@ -13,10 +13,20 @@ class Widget extends \WP_Widget {
 
 	function __construct() {
 		$this->_default_order = static::ORDER_MENU_ORDER;
+		
+		// Delay translation until init action has fired
+		$widget_name = 'Legal Pages';
+		$widget_description = 'Show TermsFeed AutoTerms Plugin Legal Pages list';
+		
+		if ( did_action( 'init' ) ) {
+			$widget_name = esc_html__( 'Legal Pages', WPAUTOTERMS_SLUG );
+			$widget_description = esc_html__( 'Show TermsFeed AutoTerms Plugin Legal Pages list', WPAUTOTERMS_SLUG );
+		}
+		
 		parent::__construct(
 			WPAUTOTERMS_SLUG . '_widget',
-			esc_html__( 'Legal Pages', WPAUTOTERMS_SLUG ),
-			array( 'description' => esc_html__( 'Show WP AutoTerms Legal Pages list', WPAUTOTERMS_SLUG ), )
+			$widget_name,
+			array( 'description' => $widget_description )
 		);
 	}
 
@@ -37,7 +47,9 @@ class Widget extends \WP_Widget {
 	 * @param array $instance Saved values from database.
 	 */
 	public function widget( $args, $instance ) {
-		$title = ! empty( $instance['title'] ) ? $instance['title'] : __( 'WP AutoTerms Legal Pages' );
+		$title = ! empty( $instance['title'] ) ? $instance['title'] : __( 'TermsFeed AutoTerms Plugin Legal Pages', 'auto-terms-of-service-and-privacy-policy' );
+		// NOTE: the saved title is escaped, the filter output is printed as returned, as by the core Pages widget.
+		$title = apply_filters( 'widget_title', esc_html( $title ), $instance, $this->id_base );
 		$sortby = empty( $instance['sortby'] ) ? $this->_default_order : $instance['sortby'];
 		$exclude = empty( $instance['exclude'] ) ? '' : $instance['exclude'];
 
@@ -93,13 +105,13 @@ class Widget extends \WP_Widget {
 				echo _x( 'Sort by:', 'widget', WPAUTOTERMS_SLUG ); ?></label>
             <select name="<?php echo esc_attr( $this->get_field_name( 'sortby' ) ); ?>"
                     id="<?php echo esc_attr( $this->get_field_id( 'sortby' ) ); ?>" class="widefat">
-                <option value="<?php static::ORDER_POST_TITLE; ?>"<?php
+                <option value="<?php echo esc_attr( static::ORDER_POST_TITLE ); ?>"<?php
 				selected( $instance['sortby'], static::ORDER_POST_TITLE ); ?>><?php
 					echo _x( 'Page title', 'widget', WPAUTOTERMS_SLUG ); ?></option>
-                <option value="<?php static::ORDER_MENU_ORDER; ?>"<?php
+                <option value="<?php echo esc_attr( static::ORDER_MENU_ORDER ); ?>"<?php
 				selected( $instance['sortby'], static::ORDER_MENU_ORDER ); ?>><?php
 					echo _x( 'Page order', 'widget', WPAUTOTERMS_SLUG ); ?></option>
-                <option value="<?php static::ORDER_ID; ?>"<?php
+                <option value="<?php echo esc_attr( static::ORDER_ID ); ?>"<?php
 				selected( $instance['sortby'], static::ORDER_ID ); ?>><?php
 					echo _x( 'Page ID', 'widget', WPAUTOTERMS_SLUG ); ?></option>
             </select>

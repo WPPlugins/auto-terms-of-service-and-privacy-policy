@@ -1,4 +1,4 @@
-jQuery(document).ready(function ($) {
+wpAutoTermsDomReady(function ($) {
     var LINKS = $("#links_order");
     var OPTION = $("[name$=links_order]");
 

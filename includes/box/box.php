@@ -18,13 +18,14 @@ abstract class Box {
 	protected $_title;
 	protected $_infotip;
 	protected $_action;
+    protected $_current_tab;
 
 	public function __construct( $id, $title, $infotip ) {
-		$this->_id = $id;
+		$this->_id = $id ?? '';
 		$this->_action = new Toggle_Action( CPT::edit_cap(), $this->enable_action_id() );
 		$this->_action->set_option_name( $this->_enabled_option() );
-		$this->_title = $title;
-		$this->_infotip = $infotip;
+		$this->_title = $title ?? '';
+		$this->_infotip = $infotip ?? '';
 		// Do not uncomment, called by Compliancekits class.
 //		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 	}
@@ -38,16 +39,24 @@ abstract class Box {
 	}
 
 	public function id() {
-		return $this->_id;
+		return $this->_id ?? '';
 	}
 
 	public function title() {
-		return $this->_title;
+		return $this->_title ?? '';
 	}
 
 	public function infotip() {
-		return $this->_infotip;
+		return $this->_infotip ?? '';
 	}
+
+    public function set_current_tab($current_tab) {
+        $this->_current_tab = $current_tab;
+    }
+
+    public function current_tab() {
+        return $this->_current_tab;
+    }
 
 	protected function _toggle_button_text( $value ) {
 		return $value ? __( 'Disable', WPAUTOTERMS_SLUG ) : __( 'Enable', WPAUTOTERMS_SLUG );
@@ -107,6 +116,22 @@ abstract class Box {
 			array( 'wpautoterms-resize-both' ) );
 		$to->additional_template_args['class_hints'] = $this->_class_hints();
 		$to->additional_template_args['container_classes'] = static::_container_classes();
+		add_filter( 'sanitize_option_' . $to->name(), array( $this, '_keep_custom_css' ), 11, 2 );
+	}
+
+	/**
+	 * The CSS is printed on every page, keeps the stored CSS when the user saving the form cannot post unfiltered HTML.
+	 */
+	public function _keep_custom_css( $value, $option ) {
+		if ( ! isset( $_POST['option_page'] ) || current_user_can( 'unfiltered_html' ) ) {
+			return $value;
+		}
+		$old_value = get_option( $option, '' );
+		if ( page\CookieConsent_Init::normalize_line_breaks( $value ) !== page\CookieConsent_Init::normalize_line_breaks( $old_value ) ) {
+			page\CookieConsent_Init::add_unfiltered_html_error( $option );
+		}
+
+		return $old_value;
 	}
 
 	public function enqueue_scripts() {
@@ -125,7 +150,8 @@ abstract class Box {
 		wp_enqueue_style( WPAUTOTERMS_SLUG . '_codemirror_hint', WPAUTOTERMS_PLUGIN_URL . 'js/codemirror-5.42.0/addon/hint/show-hint.css' );
 		wp_enqueue_style( WPAUTOTERMS_SLUG . '_codemirror_matchesonscrollbar', WPAUTOTERMS_PLUGIN_URL . 'js/codemirror-5.42.0/addon/search/matchesonscrollbar.css' );
 
-		wp_enqueue_script( WPAUTOTERMS_SLUG . '_css_hint', WPAUTOTERMS_PLUGIN_URL . 'js/css-hints.js', false, WPAUTOTERMS_VERSION, true );
+		wp_enqueue_script( WPAUTOTERMS_SLUG . '_css_hint', WPAUTOTERMS_PLUGIN_URL . 'js/css-hints.js', array( WPAUTOTERMS_JS_BASE ),
+			WPAUTOTERMS_VERSION, true );
 	}
 
 	public function _render_revert_message($option) {

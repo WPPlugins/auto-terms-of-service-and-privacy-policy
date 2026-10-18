@@ -18,6 +18,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 	}
 	?>
 </select>
-<span class="wpautoterms-hidden" data-name="<?php echo $name; ?>" data-type="notice"></span>
 <?php
 include __DIR__ . DIRECTORY_SEPARATOR . 'option-suffix.php';

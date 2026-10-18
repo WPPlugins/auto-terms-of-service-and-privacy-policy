@@ -87,28 +87,47 @@ class Action_Base {
 		$cap = $this->capability();
 		if ( ! empty( $cap ) && ! current_user_can( $cap ) ) {
 			$this->_fail();
+
+			return;
 		}
-		$fn = $admin_post ? 'check_admin_referer' : 'check_ajax_referer';
-		if ( ! $this->_skip_nonce && ! $fn( $this->name(), 'nonce', false ) ) {
+		if ( ! $this->_skip_nonce && ! $this->_verify_nonce( $admin_post ) ) {
 			$this->_fail();
+
+			return;
 		}
 		$this->_handle( $admin_post );
+	}
+
+	/**
+	 * NOTE: check_admin_referer() dies on an invalid nonce, the nonce is verified directly so _fail() responds.
+	 */
+	protected function _verify_nonce( $admin_post ) {
+		if ( ! $admin_post ) {
+			return false !== check_ajax_referer( $this->name(), 'nonce', false );
+		}
+		$nonce = isset( $_REQUEST['nonce'] ) && is_string( $_REQUEST['nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ) : '';
+
+		return false !== wp_verify_nonce( $nonce, $this->name() );
 	}
 
 	public function handle_nopriv() {
 		$cap = $this->capability();
 		if ( ! empty( $cap ) && ! current_user_can( $cap ) ) {
 			$this->_fail();
+
+			return;
 		}
 		if ( ! $this->_skip_nonce && ! check_ajax_referer( $this->name(), 'nonce', false ) ) {
 			$this->_fail();
+
+			return;
 		}
 		$this->_handle( false );
 	}
 
 	protected static function _request_var( $name ) {
 		if ( isset( $_REQUEST[ $name ] ) ) {
-			return wp_slash( $_REQUEST[ $name ] );
+			return wp_slash( sanitize_text_field( wp_unslash( $_REQUEST[ $name ] ) ) );
 		}
 
 		return false;

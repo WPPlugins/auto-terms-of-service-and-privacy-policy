@@ -23,10 +23,13 @@ class Review_Banner {
 	}
 
 	public function print_notice() {
-		if ( ! isset ( $_REQUEST['post_type'] ) || $_REQUEST['post_type'] !== CPT::type() ) {
+		$screen = get_current_screen();
+		if ( empty( $screen ) || $screen->post_type !== CPT::type() ) {
 			return;
 		}
 		$c = (array) wp_count_posts( CPT::type() );
+		// NOTE: opening "Add Legal Page" creates an auto-draft, neither it nor a trashed page means a page was made.
+		unset( $c['auto-draft'], $c['trash'] );
 		$c = array_sum( array_values( $c ) );
 		if ( $c < 1 ) {
 			return;

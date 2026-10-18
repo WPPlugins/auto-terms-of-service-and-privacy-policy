@@ -21,6 +21,6 @@ if ( empty( $links ) ) {
 <div class="<?php echo esc_attr( Links::FOOTER_CLASS ); ?>"><p>
 		<?php
 		echo join( '<span class="' . esc_attr( Links::SEPARATOR_CLASS ) . '"> ' .
-		           get_option( WPAUTOTERMS_OPTION_PREFIX . 'links_separator' ) . ' </span>', $links );
+		           wp_kses_post( get_option( WPAUTOTERMS_OPTION_PREFIX . 'links_separator' ) ) . ' </span>', $links );
 		?></p>
 </div>

@@ -1,4 +1,4 @@
-jQuery(document).ready(function () {
+wpAutoTermsDomReady(function () {
     var ON_OFF_SELECT = jQuery("select[name='" + wpautotermsLegacy.onOffName + "']");
     var ON_OFF_NOTICE = jQuery("[data-type='notice'][data-name='" + wpautotermsLegacy.onOffName + "']");
     var onOffValue;

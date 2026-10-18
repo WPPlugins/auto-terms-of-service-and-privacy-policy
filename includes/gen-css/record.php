@@ -28,6 +28,6 @@ class Record {
 			return $text;
 		}
 
-		return esc_attr( $this->_selector ) . '{' . esc_js( $text ) . '}';
+		return esc_attr( $this->_selector ) . '{' . str_replace( array( '<', '>', '{', '}' ), '', $text ) . '}';
 	}
 }

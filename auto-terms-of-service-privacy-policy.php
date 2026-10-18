@@ -1,19 +1,21 @@
 <?php
 /*
-Plugin Name: WP AutoTerms
-Plugin URI: https://wpautoterms.com
-Description: Create Privacy Policy, GDPR Privacy Policy, Terms & Conditions, Disclaimers. Cookie Consent Banner. More Compliance Kits to help you get compliant with the law.
-Author: WP AutoTerms
-Author URI: https://wpautoterms.com
-Version: 2.2.9
+Plugin Name: TermsFeed AutoTerms
+Plugin URI: https://www.termsfeed.com
+Description: Privacy Policy Generator, Cookie Consent, GDPR, CCPA, Terms & Conditions, Disclaimer, Cookies Policy, EULA
+Author: TermsFeed
+Author URI: https://www.termsfeed.com
+Version: 3.0.8
+Requires at least: 5.0
+Requires PHP: 7.0
 License: GPLv2 or later
-Text Domain: wpautoterms
+Text Domain: auto-terms-of-service-and-privacy-policy
 Domain Path: /languages
 */
 
 /*
 
-DISCLAIMER: WP AutoTerms is provided with the purpose of helping you with compliance. While we do our best to provide you useful information to use as a starting point, nothing can substitute professional legal advice in drafting your legal agreements and/or assisting you with compliance. We cannot guarantee any conformity with the law, which only a lawyer can do. We are not attorneys. We are not liable for any content, code, or other errors or omissions or inaccuracies. This plugin provides no warranties or guarantees. Nothing in this plugin, therefore, shall be considered legal advice and no attorney-client relationship is established. Please note that in some cases, depending on your legislation, further actions may be required to make your WordPress website compliant with the law.
+DISCLAIMER: TermsFeed AutoTerms is provided with the purpose of helping you with compliance. While we do our best to provide you useful information to use as a starting point, nothing can substitute professional legal advice in drafting your legal agreements and/or assisting you with compliance. We cannot guarantee any conformity with the law, which only a lawyer can do. We are not attorneys. We are not liable for any content, code, or other errors or omissions or inaccuracies. This plugin provides no warranties or guarantees. Nothing in this plugin, therefore, shall be considered legal advice and no attorney-client relationship is established. Please note that in some cases, depending on your legislation, further actions may be required to make your WordPress website compliant with the law.
 
 */
 
@@ -38,8 +40,6 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 namespace wpautoterms;
 
 use wpautoterms\admin\Admin;
-use wpautoterms\api\Query;
-use wpautoterms\api\License;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -49,58 +49,86 @@ if ( defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	return;
 }
 
-define( 'WPAUTOTERMS_PLUGIN_URL', plugins_url( '/', __FILE__ ) );
-define( 'WPAUTOTERMS_PLUGIN_DIR', __DIR__ . DIRECTORY_SEPARATOR );
-define( 'WPAUTOTERMS_TAG', 'wpautoterms' );
-define( 'WPAUTOTERMS_SLUG', 'wpautoterms' );
-define( 'WPAUTOTERMS_OPTION_PREFIX', WPAUTOTERMS_SLUG . '_' );
-define( 'WPAUTOTERMS_LEGAL_PAGES_DIR', 'legal-pages' . DIRECTORY_SEPARATOR );
-define( 'WPAUTOTERMS_OPTION_ACTIVATED', 'activated' );
-define( 'WPAUTOTERMS_LICENSE_RECHECK_TIME', 24 * 60 * 60 );
+require_once __DIR__ . DIRECTORY_SEPARATOR . 'defines.php';
 
 function get_version( $file_name ) {
+	// get_file_data() reads the header with plain PHP; WP_Filesystem() fails on hosts without the direct method.
+	$data = get_file_data( $file_name, array( 'version' => 'Version' ) );
 
-	$fh = fopen( $file_name, "r" );
-	if ( $fh ) {
-		$cmp = 'Version:';
-		$len = strlen( $cmp );
-		while ( true ) {
-			$line = fgets( $fh );
-			if ( $line === false ) {
-				break;
-			}
-			$line = ltrim( $line );
-			if ( strncasecmp( $line, $cmp, $len ) === 0 ) {
-				return trim( substr( $line, $len ) );
-			}
-		}
-		fclose( $fh );
-	} else {
-		die( 'Unexpected error, fopen failed for ' . $file_name );
-	}
-	die( 'Could not find version in ' . $file_name );
+	return $data['version'];
 }
 
 define( 'WPAUTOTERMS_VERSION', get_version( __FILE__ ) );
 
-require_once WPAUTOTERMS_PLUGIN_DIR . 'api.php';
+// Load core files that don't use translations
 require_once WPAUTOTERMS_PLUGIN_DIR . 'deactivate.php';
-register_deactivation_hook( __FILE__, '\wpautoterms\deactivate' );
-
 require_once WPAUTOTERMS_PLUGIN_DIR . 'includes' . DIRECTORY_SEPARATOR . 'autoload.php';
 
-function print_template( $__template, $args = array(), $__to_buffer = false ) {
+// Initialize the plugin
+Wpautoterms::init();
 
+if (is_admin()) {
+    Admin::init();
+} else {
+    Frontend::init();
+}
+
+// Load translations at init
+add_action('init', function() {
+    load_plugin_textdomain('wpautoterms', false, dirname(plugin_basename(__FILE__)) . '/languages/');
+    // NOTE: the strings use the "wpautoterms" domain, WordPress.org language packs are installed under the plugin
+    // slug (the Text Domain header): they are loaded into the "wpautoterms" domain too.
+    $locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+    load_textdomain( 'wpautoterms', WP_LANG_DIR . '/plugins/auto-terms-of-service-and-privacy-policy-' . $locale . '.mo' );
+}, -999999);
+
+// Targeted PHP 8 compatibility - only for our plugin pages
+add_action('admin_init', function() {
+    if (isset($_GET['page']) && is_string($_GET['page'])) {
+        $page = sanitize_text_field($_GET['page']);
+        if (!empty($page) && strpos($page, 'wpautoterms_') === 0) {
+            // Only protect our plugin's admin pages
+            global $title;
+            if ($title === null) {
+                $title = '';
+            }
+        }
+    }
+}, 1);
+
+register_deactivation_hook( __FILE__, '\wpautoterms\deactivate' );
+
+function template_exists($__template) {
+	$__path = WPAUTOTERMS_PLUGIN_DIR . 'templates/' . $__template . '.php';
+	if(file_exists($__path)) {
+		return true;
+	}
+	return false;
+}
+
+function print_template( $__template, $args = array(), $__to_buffer = false ) {
 	if ( ! $__template ) {
 		return false;
 	}
-	if ( false !== strstr( '..', $__template ) ) {
+	if ( ! is_string( $__template ) || false !== strpos( $__template, '..' ) ) {
 		return false;
 	}
-
-	extract( $args );
 	$__path = WPAUTOTERMS_PLUGIN_DIR . 'templates/' . $__template . '.php';
 
+	// Convert null scalar values to empty strings to prevent PHP 8 deprecation warnings
+	$args = array_map( function( $value ) {
+		// Only convert null values to empty strings, preserve other types
+		return $value === null ? '' : $value;
+	}, (array) $args );
+
+	// NOTE: template variables must not override the internals of this function.
+	foreach ( array_keys( $args ) as $__key ) {
+		if ( ! is_string( $__key ) || strncmp( $__key, '__', 2 ) === 0 || in_array( $__key, array( 'args', 'this', 'GLOBALS' ), true ) ) {
+			unset( $args[ $__key ] );
+		}
+	}
+	unset( $__key );
+	extract( $args, EXTR_SKIP );
 	if ( $__to_buffer ) {
 		ob_start();
 	}
@@ -108,19 +136,44 @@ function print_template( $__template, $args = array(), $__to_buffer = false ) {
 	if ( $__to_buffer ) {
 		$ret = ob_get_contents();
 		ob_end_clean();
-
-		return $ret;
+		return $ret ? $ret : '';
 	}
-
 	return true;
 }
 
-$query = new Query( WPAUTOTERMS_API_URL, WP_DEBUG );
-$license = new License( $query );
+// Additional safety wrapper for WordPress translation functions
+function safe_translate($text, $domain = 'default') {
+	if ($text === null || $text === false) {
+		return '';
+	}
+	return __($text, $domain);
+}
 
-Wpautoterms::init( $license, $query );
-if ( is_admin() ) {
-	Admin::init( $license, $query );
-} else {
-	Frontend::init( $license );
+// Wrapper functions to prevent null values from reaching WordPress core functions
+function safe_settings_fields($option_group) {
+	if (empty($option_group) || $option_group === null) {
+		return;
+	}
+	settings_fields($option_group);
+}
+
+function safe_do_settings_sections($page) {
+	if (empty($page) || $page === null) {
+		return;
+	}
+	do_settings_sections($page);
+}
+
+function safe_esc_attr($text) {
+	if ($text === null) {
+		return '';
+	}
+	return esc_attr($text);
+}
+
+function safe_esc_html($text) {
+	if ($text === null) {
+		return '';
+	}
+	return esc_html($text);
 }

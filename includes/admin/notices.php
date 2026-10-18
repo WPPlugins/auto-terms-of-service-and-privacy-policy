@@ -49,6 +49,8 @@ class Notices {
 		}
 		if ( $transient_expire === false ) {
 			$this->_transient_expire = static::TRANSIENT_EXPIRE;
+		} else {
+			$this->_transient_expire = $transient_expire;
 		}
 		add_action( 'admin_notices', array( $this, 'show' ) );
 		$this->_action = new Dismiss_Notice( CPT::edit_cap(), $this->_action_name );

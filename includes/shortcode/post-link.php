@@ -18,7 +18,8 @@ class Post_Link extends Post_Data {
 			return $res;
 		}
 
-		return esc_url( get_post_permalink( $res ) );
+		// NOTE: get_permalink() works for any post type, the fallback post may be a regular post or page.
+		return esc_url( get_permalink( $res ) );
 	}
 
 }

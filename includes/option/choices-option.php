@@ -8,6 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Choices_Option extends Option {
 	protected $_values;
+	protected $_allow_empty = false;
 
 	const TYPE_SELECT = 'select-option';
 
@@ -19,6 +20,13 @@ class Choices_Option extends Option {
 		$this->_values = $values;
 	}
 
+	/**
+	 * Whether no value may be saved, e.g. no state for a country without states.
+	 */
+	public function set_allow_empty( $allow_empty ) {
+		$this->_allow_empty = $allow_empty;
+	}
+
 	protected function _template_args() {
 		$args = parent::_template_args();
 		$args['values'] = $this->_values;
@@ -27,7 +35,10 @@ class Choices_Option extends Option {
 	}
 
 	function sanitize( $input ) {
-		if ( ! isset( $this->_values[ $input ] ) ) {
+		if ( $this->_allow_empty && ( $input === null || $input === '' ) ) {
+			return '';
+		}
+		if ( ! is_scalar( $input ) || ! isset( $this->_values[ $input ] ) ) {
 			$k = array_keys( $this->_values );
 
 			return trim( reset( $k ) );

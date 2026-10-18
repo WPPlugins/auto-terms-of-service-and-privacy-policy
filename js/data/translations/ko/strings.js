@@ -2,6 +2,7 @@
 
 var wpautotermsStates = wpautotermsStates || {};
 wpautotermsStates.translations = {
+  "US-DC": "District of Columbia", 
   "AD": "안도라", 
   "AE": "아랍에미리트연합", 
   "AF": "아프가니스탄", 
@@ -135,6 +136,7 @@ wpautotermsStates.translations = {
   "BE-WLG": "Liège", 
   "BE-WLX": "룩셈부르크", 
   "BE-WNA": "Namur", 
+  "BE-BRU": "Brussels-Capital Region",
   "BF": "부르키나 파소", 
   "BF-BAL": "Balé", 
   "BF-BAM": "Bam", 
@@ -654,6 +656,13 @@ wpautotermsStates.translations = {
   "IN-UP": "Uttar Pradesh", 
   "IN-UT": "Uttarakhand", 
   "IN-WB": "West Bengal", 
+  "IN-AN": "Andaman and Nicobar Islands", 
+  "IN-CH": "Chandigarh", 
+  "IN-DD": "Dadra and Nagar Haveli and Daman and Diu", 
+  "IN-LA": "Ladakh", 
+  "IN-LD": "Lakshadweep", 
+  "IN-DL": "National Capital Territory of Delhi", 
+  "IN-PY": "Puducherry", 
   "IO": "영국령 인도양 식민지", 
   "IQ": "이라크", 
   "IR": "이란 이슬람 공화국", 
